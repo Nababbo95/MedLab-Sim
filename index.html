@@ -3144,6 +3144,963 @@ buildView(); renderAll();
 </html>
 </template>
 
+<template data-id="simulatore-biofisica" data-title="Simulatore Biofisica" data-desc="⚠️work in progress⚠️" data-icon="⚛️">
+<!doctype html>
+<html lang="it" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz Biofisica Medica</title>
+<style>
+:root{--bg:#0b0e1a;--bg2:#141a33;--card:rgba(255,255,255,.055);--bd:rgba(255,255,255,.12);--tx:#eef1fb;--mut:#9aa6c7;--ac:#7c6cff;--ac2:#22d3ee;--ok:#34d399;--okb:rgba(52,211,153,.14);--ko:#fb7185;--kob:rgba(251,113,133,.14);--sh:0 10px 40px rgba(0,0,0,.35)}
+[data-theme=light]{--bg:#f3f5ff;--bg2:#e6eaff;--card:rgba(255,255,255,.8);--bd:rgba(30,40,90,.12);--tx:#161a33;--mut:#5b6489;--ok:#059669;--okb:rgba(5,150,105,.12);--ko:#e11d48;--kob:rgba(225,29,72,.1);--sh:0 10px 30px rgba(60,70,140,.15)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--tx);font:16px/1.55 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;
+background:radial-gradient(900px 500px at 10% -10%,rgba(124,108,255,.35),transparent 60%),radial-gradient(800px 500px at 100% 0%,rgba(34,211,238,.25),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed}
+.w{max-width:860px;margin:0 auto;padding:20px 16px 80px}
+header{text-align:center;padding:24px 0 8px}
+.logo{font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ac2);font-weight:700}
+h1{margin:6px 0 4px;font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.1;font-weight:800;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:0}
+.bar{position:sticky;top:0;z-index:20;margin:16px -8px 8px;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--sh)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.tab{flex:0 0 auto;min-width:78px;padding:6px 10px;border-radius:12px;border:1px solid var(--bd);background:transparent;text-align:center;transition:.2s}
+.tab b{display:block;font-size:.85rem}
+.tab small{color:var(--mut);font-size:.7rem}
+.tab:hover{transform:translateY(-2px);border-color:var(--ac)}
+.tab.on{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(124,108,255,.45)}
+.tab.on small{color:#ffffffcc}
+.tab.done b::after{content:" ✓"}
+.stats{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:2px}
+.pill{font-weight:700;font-size:.9rem}
+.pill.ok{color:var(--ok)}.pill.ko{color:var(--ko)}.pill.m{color:var(--mut)}
+.prog{flex:1 1 160px;height:10px;border-radius:99px;background:var(--bd);overflow:hidden;display:flex}
+.prog i{display:block;height:100%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.prog .g{background:linear-gradient(90deg,#10b981,var(--ok))}.prog .r{background:linear-gradient(90deg,#f43f5e,var(--ko))}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.chip,.act{padding:5px 12px;border-radius:99px;border:1px solid var(--bd);background:transparent;font-size:.85rem;transition:.2s}
+.chip:hover,.act:hover{border-color:var(--ac)}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.act.p{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:#fff;font-weight:600}
+.sp{flex:1}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:20px;margin:16px 0;box-shadow:var(--sh);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:in .4s both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.qh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.n{flex:0 0 auto;min-width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+.qh h3{margin:0;font-size:1.05rem;font-weight:600;line-height:1.45}
+.fig{margin:0 0 12px;padding:8px 12px;border-radius:12px;border-left:3px solid var(--ac2);background:rgba(34,211,238,.08);color:var(--mut);font-size:.88rem}
+.o{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.03);transition:transform .15s,border-color .15s,background .15s}
+.o:hover:not(:disabled){transform:translateX(4px);border-color:var(--ac);background:rgba(124,108,255,.1)}
+.o:disabled{cursor:default;opacity:.62}
+.l{flex:0 0 auto;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:.85rem;border:1px solid var(--bd);color:var(--mut)}
+.o.ok{opacity:1;border-color:var(--ok);background:var(--okb);animation:pop .4s}
+.o.ok .l{background:var(--ok);border-color:var(--ok);color:#fff}
+.o.ko{opacity:1;border-color:var(--ko);background:var(--kob);animation:shake .4s}
+.o.ko .l{background:var(--ko);border-color:var(--ko);color:#fff}
+@keyframes pop{50%{transform:scale(1.02)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.res{margin-top:12px;font-weight:800}
+.res.ok{color:var(--ok)}.res.ko{color:var(--ko)}
+.ex{margin-top:8px;padding:12px 14px;border-radius:14px;background:rgba(124,108,255,.1);border:1px solid rgba(124,108,255,.35);animation:in .35s both;color:var(--tx)}
+.ex b{color:var(--ac2)}
+.sum{text-align:center;padding:28px 20px;border-radius:22px;margin:16px 0;background:linear-gradient(135deg,rgba(124,108,255,.25),rgba(34,211,238,.2));border:1px solid var(--bd);box-shadow:var(--sh)}
+.sum .big{font-size:3.2rem;font-weight:800;line-height:1}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+footer{text-align:center;color:var(--mut);font-size:.8rem;margin-top:30px}
+</style></head><body><div class="w">
+<header><div class="logo">Medical Biophysics</div><h1>Quiz Biofisica Medica</h1><p class="sub">8 mock paper · 400 domande · risposta immediata con spiegazione</p></header>
+<div class="bar">
+<div class="tabs" id="tabs"></div>
+<div class="stats"><span class="pill ok" id="sOk"></span><span class="pill ko" id="sKo"></span><span class="pill m" id="sTo"></span>
+<div class="prog"><i class="g" id="pg"></i><i class="r" id="pr"></i></div></div>
+<div class="row"><button class="chip on" data-f="all">Tutte</button><button class="chip" data-f="todo">Da fare</button><button class="chip" data-f="wrong">Sbagliate</button>
+<span class="sp"></span><button class="act p" id="next">▶ Continua</button><button class="act" id="rs">↺ Azzera paper</button><button class="act" id="th">🌓</button></div>
+</div>
+<div id="list"></div>
+<footer>I progressi vengono salvati automaticamente in questo browser.</footer></div>
+<script type="text/plain" id="data">
+#1
+1|Stearic acid (M = 284.5 g/mol), 20 µL of 1.0 mg/mL, is spread on a trough and the film collapses at 85 cm². What is the area per molecule?|0.20 nm²|0.02 nm²|2.0 nm²|A
+2|Conventional TENS and acupuncture-like TENS differ in that:|Conventional uses 2 to 4 Hz bursts with visible twitching; acupuncture-like uses 50 to 150 Hz pulses and gate control|Both use 2 to 4 Hz bursts with wide pulses, but conventional TENS works through endorphins and the other through gate control|Conventional uses 50 to 150 Hz short pulses (gate control); acupuncture-like uses 2 to 4 Hz bursts with wider pulses causing twitching (endogenous opioids)|C
+3|How can K⁺ channels combine extreme selectivity with a throughput of about 10⁸ ions per second?|ATP hydrolysis drives each ion through|Strong binding of K⁺ to a single site, followed by slow release|Multiple ions occupy the filter, and incoming ions repel those ahead (knock-on)|C
+4|A nerve with an absolute refractory period of 2 ms has what maximum theoretical firing rate?|500 Hz|2 000 Hz|50 Hz|A
+5|Which property of aquaporins prevents protons from crossing while water passes at about 3 × 10⁹ molecules per second?|ATP-driven gating that opens only for water|A central positive charge at the NPA motif repels H⁺ and other cations|A narrow lipid-lined pore that excludes charged molecules by size alone|B
+6|[Figura: elettroforesi sieroproteica, pH 8.6; picchi: R vicino al punto di applicazione, Q al centro, P il più lontano, direzione di migrazione verso destra] On the densitometry trace shown, which peak is albumin?|Q, the middle peak|R, the slowest sharp peak|P, the fastest-migrating peak|C
+7|Which ultrastructural plumbing is correct?|All three have triads with identical SR|Skeletal: triads with extensive SR; cardiac: diads with moderate SR; smooth: caveolae with sparse SR|Skeletal: caveolae; cardiac: triads; smooth: diads|B
+8|A step from −65 mV to 0 mV with E_Na = +50 mV and E_K = −95 mV. Which description of ion flow is correct?|Na⁺ flows inward (0 < E_Na) and K⁺ flows outward (0 > E_K)|Na⁺ flows outward and K⁺ flows inward|Both flow inward|A
+9|At the isoelectric point the zeta potential:|Equals the surface potential, because there are no counter-ions in the Stern layer at the isoelectric point|Is zero, removing the electric shield and allowing aggregation|Is maximal and the cells repel each other, since the isoelectric point is the point of greatest stability|B
+10|Which statement about timescales of lipid motion is correct?|Lateral exchange occurs about once per minute and trans-gauche isomerisation takes minutes, as in a very viscous gel|Rotation takes hours whereas flip-flop takes picoseconds|Trans-gauche isomerisation takes picoseconds, rotation 1 to 10 ns, and lateral exchange happens about 10⁷ times per second|C
+11|Macroshock fibrillation threshold is about 100 mA, and microshock fibrillation threshold is about 100 µA. How many times smaller is the microshock threshold?|1 000|10|1 000 000|A
+12|[Figura: ciclo dei ponti trasversali con stati 1–5 e transizioni A (1→2), B (2→3), C (3→4), D (4→5), E (5→1)] In the cross-bridge cycle diagram, which transition is the power stroke?|B (state 2 to 3): hydrolysis of ATP, which swings the head through its stroke of 5 to 10 nm|D (state 4 to 5): release of inorganic phosphate tilts the head and slides the filament 5 to 10 nm|A (state 1 to 2): ATP binding|B
+13|According to Pflüger's law, why is there a twitch at the anode only when the current is switched off?|Anelectrotonus hyperpolarises the nerve during the flow, and the sudden release at break triggers excitation|The anode produces no electrotonus|The anode depolarises the nerve during the flow|A
+14|Why do currents above 100 kHz not cause shocks?|High-frequency current has no energy|Skin blocks all current above 100 kHz|The current reverses faster than the nerve membrane (capacitance) and Na⁺ channels (about 1 ms delay) can respond, so only heating results|C
+15|The resting potential of mammalian nerve is about −70 mV and the afterhyperpolarisation reaches about −75 to −80 mV. This illustrates that after a spike:|The potential transiently moves closer to E_K than the resting value|The potential is exactly E_K|The potential transiently moves closer to E_Na than the resting value|A
+16|The Na⁺/K⁺ pump exchanges 3 Na⁺ out for 2 K⁺ in. Which statement is correct about its role in the resting potential?|It contributes about +20 mV by removing positive charge from the cell faster than it enters through leak pathways|It generates most of the resting potential directly|Its direct electrogenic contribution is only about −2 to −5 mV; its main job is maintaining the gradients over hours and days|C
+17|A snack contains 20 g carbohydrate, 10 g protein and 10 g fat. Using 4, 4 and 9 kcal/g respectively, what is its approximate energy content?|250 kcal|210 kcal|170 kcal|B
+18|Which pair of properties is correct for the two voltage-gated currents?|Both channels activate slowly and then inactivate fully within a few milliseconds of the step in voltage|Na⁺: slow activation without inactivation; K⁺: fast with inactivation|Na⁺: fast activation with a built-in ball-and-chain timer; K⁺: slow activation (delayed rectifier) with no inactivation|C
+19|Which statement correctly compares flippases, floppases and scramblases?|All three use ATP, but only scramblases move phosphatidylserine to the inner leaflet against its gradient|Flippases (P4-ATPases) and floppases (ABC transporters) use ATP; scramblases are Ca²⁺-activated and energy independent|Flippases are energy independent and bidirectional whereas scramblases require ATP and work in one direction only|B
+20|What defines the −55 mV threshold biophysically?|The voltage at which inward Na⁺ current first exceeds the outward K⁺ and leak currents, starting positive feedback|The equilibrium potential of chloride|The voltage at which the Na⁺/K⁺ pump becomes saturated and can no longer remove Na⁺ from the cytoplasm|A
+21|[Figura: pressione costante 100 kPa, volume da 2.00 L a 2.60 L] The diagram shows a gas-producing tissue reaction expanding at constant external pressure while absorbing 250 J of heat. What is ΔU?|+310 J|+60 J|+190 J|C
+22|Using ΔH = 36 kJ/mol and ΔS = 114.6 J/(mol·K), what is the state of pure DPPC at 310 K (37 °C)?|ΔG ≈ +474 J/mol, so pure DPPC is still gel-like|ΔG ≈ −474 J/mol, so pure DPPC is fluid|ΔG = 0, so the gel and fluid phases are exactly balanced|A
+23|Which pair of molecules has the correct role in the membrane?|Glycolipids: compact four-ring molecules that wedge between phospholipids to tune fluidity|Flippases: ATP-driven enzymes that maintain leaflet asymmetry|Cholesterol: sugar-coated lipids that act as ID badges|B
+24|Galvanisation produces which effects at the electrodes?|Anode: increased excitability and a sharp pain; cathode: reduced excitability and pain relief, with cooling of the tissue|There are no polarity-specific effects, because the continuous current only warms the tissue and does not change excitability|Anode: anelectrotonus (reduced excitability, pain relief); cathode: catelectrotonus (increased excitability); plus warming and hyperaemia|C
+25|Nifedipine and verapamil lower blood pressure without weakening voluntary movement because:|They act only at the neuromuscular junction, where they block acetylcholine receptors of skeletal muscle but not of smooth muscle|They relax vascular smooth muscle, which relies on Ca²⁺ influx, while skeletal muscle uses internal stores via DHPR coupling|They are selective for troponin C|B
+26|Two blood samples are tested with DC. Sample 1 has haematocrit 30%, sample 2 has 55%. Which has the higher resistivity, and why?|Sample 2, because plasma paths are narrower|Sample 1, because it has more plasma|They are equal, because DC passes through cells|A
+27|Skeletal muscle is about 25% efficient. A cyclist performs 100 J of external work. About how much metabolic energy is dissipated as heat?|25 J|300 J|400 J|B
+28|Which tissue match is correct?|Nerve: ARP 200 ms; ventricle: ARP 1 ms|Skeletal muscle: ARP 250 ms, about 4 Hz; nerve: ARP 3 ms, about 300 Hz; ventricle: ARP 1 to 3 ms, about 500 Hz|Skeletal muscle: ARP 1 to 3 ms, up to 300 to 500 Hz; ventricle: ARP 200 to 250 ms, about 4 Hz|C
+29|A drug doubles the number of open K⁺ channels at rest without changing other channels. Compared with before, Vm will:|Move toward E_K (become more negative)|Move toward E_Na (become less negative)|Remain unchanged because Vm is set by the pump|A
+30|Complete fusion requires about 2 to 4 times the inverse of the contraction time (1/CT). What stimulation frequency range is needed for a muscle with CT = 25 ms?|800 to 1 600 Hz|5 to 10 Hz|80 to 160 Hz|C
+31|Taking v ≈ 6 × diameter (µm) for myelinated fibres, what is the conduction velocity of a 10 µm myelinated fibre?|6 m/s|60 m/s|600 m/s|B
+32|The spike peaks at about +30 to +40 mV although E_Na is +67 mV. Why?|Na⁺ channels inactivate and K⁺ channels open before E_Na is reached|Na⁺ influx stops because intracellular Na⁺ has been depleted|The pump pulls the voltage down at the peak|A
+33|[Figura: mappa frequenza (scala log) con punti A (50 Hz, zona shock), B (5 kHz, zona di transizione), C (500 kHz), D (2.45 GHz) in zona di riscaldamento] Which labelled point is household mains and lies in the most dangerous zone?|A (50 Hz), in the shock zone|B (5 kHz), in the transition zone|D (2.45 GHz)|A
+34|Which statement about the Born energy barrier is correct?|Moving an ion into the lipid core is energetically favoured because of the low dielectric constant of the hydrocarbon|The barrier applies only to anions, because cations are stabilised by the carbonyl groups of the lipid backbone|Moving an ion from water (ε ≈ 80) into the lipid core (ε ≈ 2) costs so much electrostatic energy that bilayers are virtually impermeable to ions|C
+35|At the reversal potential of an ion, the open channels:|Pass maximal current|Are closed by inactivation|Remain open but net current is zero because chemical and electrical forces cancel|C
+36|[Figura: registrazione di singolo canale a −60 mV, 0–20 ms; aperture (−2 pA) a 2–4, 7–8, 11–15, 18–19 ms] In the single-channel record shown, what is the open probability over the 20 ms?|0.4|0.8|0.2|A
+37|A membrane protein has D = 0.05 µm²/s. What time is needed to diffuse an rms distance of 5 µm? (2D: ⟨r²⟩ = 4Dt)|500 s|125 s|25 s|B
+38|Which statement about osmosis is correct per the lecture?|Water moves down its own chemical potential gradient, from high to low water activity, with no ATP required|Solute particles actively pull water across the membrane by binding to it, which requires energy from ATP hydrolysis|Osmosis requires a hydrostatic pressure difference to begin|A
+39|On a strength-duration plot, a completely denervated muscle shows:|The same curve as in a normal muscle, because denervation does not change the response of the fibres to pulses|A curve shifted left, responding to microsecond pulses|A curve shifted far right, responding only to long pulses of 100 to 300 ms|C
+40|A flat lipid sheet in water spontaneously curves into a closed sphere. What is the main reason?|Flippases pump lipids into one leaflet only, and the resulting area mismatch forces the sheet to curve into a sphere|The tails at the sheet edges remain exposed to water, and closure eliminates these edges|Cholesterol binds to glycolipids in the sheet and forces it to curve, since cholesterol is wedge shaped|B
+41|Muscle conducts better along the fibres than across them. Why?|Transverse flow follows cytoplasm whereas longitudinal flow crosses membranes|Longitudinal flow follows continuous cytoplasm and parallel extracellular fluid, whereas transverse flow must cross or detour around membranes, raising resistance 2 to 4 times|Muscle fibres contain free electrons along their length, which carry the current more easily than ions across them|B
+42|At the melting temperature Tm, which relationship holds?|ΔS = 0, so Tm = ΔH/ΔG|ΔH = 0, so Tm = ΔG/ΔS|ΔG = 0, so Tm = ΔH/ΔS|C
+43|[Figura: linea dei potenziali: E_K ≈ −95, E_Cl ≈ −64, E_Na ≈ +67 mV; la freccia Vm è a ≈ −85 mV, vicino a E_K] In the number-line figure, the red arrow shows Vm. Which ion currently has the dominant (thickest rope) conductance?|Sodium, because Vm lies close to E_Na|Potassium, because Vm lies close to E_K|Chloride, because Vm is at its equilibrium potential|B
+44|Calsequestrin allows the SR to hold 5 to 20 mM total Ca²⁺ because it:|Pumps Ca²⁺ into the SR using ATP, so that the luminal concentration of free calcium can rise to 20 mM|Binds about 40 Ca²⁺ per molecule, keeping free luminal Ca²⁺ low enough to avoid osmotic damage|Opens RyR1 channels when the calcium concentration inside the SR is high, so that the free calcium is released|B
+45|[Figura: curve forza-velocità (blu) e potenza (arancione); il picco di potenza è a circa 30% di V max] In the force and power curves shown, at roughly what fraction of maximum shortening velocity is power greatest?|About 100%|About 0% (isometric)|About 30%|C
+46|[Figura: soglia relativa vs intervallo dopo il primo spike; regioni P (0–1 ms), Q (1–6 ms), R (6–15 ms, soglia sotto 1.0), S (15–30 ms, soglia di nuovo sopra 1.0)] In the curve shown, region R (threshold below 1.0) corresponds to:|The supernormal period due to the depolarising afterpotential|The absolute refractory period|The subnormal period due to hyperpolarising afterpotential|A
+47|What happens biophysically in demyelination?|Rm falls, Cm rises and the safety factor drops, so the signal may die before the next node|The number of nodes multiplies, and the conduction velocity increases because of the shorter internodes|Rm rises and Cm falls further, so that the safety factor increases and conduction becomes faster|A
+48|Which description of the hydrophobic effect is correct?|Lipid tails attract each other through covalent bonds, which lowers the enthalpy of the system and drives assembly|Lipid tails cluster to free water molecules from ordered clathrate cages, so the entropy of the water rises|Water forms ordered cages around heads, and burying the heads raises entropy|B
+49|Fast skeletal muscle has a duty ratio of only 0.05 to 0.1. What is the advantage?|Few heads are attached at any instant, allowing smooth high-speed shortening without internal friction|More heads are attached at any instant, giving a greater maximum shortening velocity and a higher power|It increases the economy of isometric force, since heads stay bound for most of the cycle and so use less ATP|A
+50|β₂ agonists and nitrates relieve asthma and angina respectively by:|Shortening the cardiac refractory period|Relaxing smooth muscle in airways or vessels|Blocking skeletal neuromuscular transmission|B
+#2
+1|A tissue reaction expands by 0.3 L against a constant 101.3 kPa while absorbing 150 J of heat. What is ΔH for the process?|150 J|119.6 J|180.4 J|A
+2|What is the role of parvalbumin in fast skeletal muscle fibres?|It pumps Ca²⁺ into the SR using ATP, so that the cytosolic calcium falls to its resting level after a twitch|It binds free Ca²⁺ in the cytosol after release, speeding relaxation|It opens RyR1 channels to release Ca²⁺|B
+3|How does the microscopic behaviour of one channel differ from the whole-cell current?|One channel flickers randomly open/closed, whereas thousands of channels average to a smooth, predictable curve|Both are identical in shape, because channels open and close in a perfectly predictable manner at the same instants|One channel gives a smooth curve whereas many channels flicker|A
+4|A mobile carrier transports about 10⁴ ions/s, while the K⁺ channel knock-on mechanism reaches about 10⁸ ions/s. How many times faster is the channel?|10 000|1 000 000|100|A
+5|Using ⟨r²⟩ = 4Dt for 2D diffusion, how long does a lipid with D = 1 µm²/s take to travel an rms distance of 10 µm?|250 s|2.5 s|25 s|C
+6|Using stimulus pulses of increasing duration, which statement describes the 'zone of silence' on the strength-duration plot?|Combinations of amplitude and duration below the curve that fail to excite|Combinations above the curve that excite only motor nerves|The region where the nerve is refractory|A
+7|The trace recorded with both TTX and TEA applied would show:|A large outward current only, because both blockers act on Na⁺ and leave the K⁺ current intact in the trace|A large inward current only|Mainly the capacitive transient and small leak current|C
+8|Which statement distinguishes permeability from conductance?|Conductance needs both open channels and ions present to carry charge; permeability is an intrinsic property that exists without ions|Permeability depends on the driving force on the ion, whereas conductance is a property of the channel alone|They are synonyms and interchangeable|A
+9|[Figura: resistività (Ω·m, scala log) di 4 barre: A ≈0.65, B ≈1.5, C ≈10, D ≈100 000] On the plot shown, which bar best represents dry skin, which spans an extreme insulating range?|A|D (the highest resistivity)|B|B
+10|[Figura: voltage clamp −65→0 mV: picco capacitivo, corrente entrante rapida, poi corrente uscente sostenuta] In the trace shown, the late sustained outward current is carried by:|K⁺ through delayed rectifier channels, which show no inactivation|Na⁺ through channels that are still inactivated, producing a small steady outward flux at depolarised potentials|Ca²⁺ via capacitive coupling to the clamp electrode, which supplies a steady charge during the pulse|A
+11|What terminates the regenerative Hodgkin cycle near the peak of the spike?|Exhaustion of intracellular Na⁺|Na⁺ channel inactivation together with K⁺ channel opening|Closure of K⁺ leak channels|B
+12|A weightlifter's quadriceps show high power and rapid fatigue. Which fibre type and features are most relevant?|Type IIx: very fast twitch, anaerobic glycolysis, large motor neurons, fatigue in seconds|Type IIa: fast oxidative-glycolytic fibres that never fatigue, with the smallest motor neurons of any fibre type|Type I: slow oxidative fibres, small motor neurons, resistant to fatigue and used for posture over many hours|A
+13|Who carries direct current in the human body, in contrast with a copper wire?|Protons hopping along the lipid heads of the membrane only, so conduction depends on the density of the membrane|Dissolved ions in water, so conductivity depends on their concentration, charge and mobility|Free electrons moving through cytoplasm|B
+14|[Figura: soglia relativa vs intervallo; regioni P, Q, R (soglia <1), S (soglia di nuovo >1)] In the curve shown, region S (threshold above 1.0 again) corresponds to:|The relative refractory period|The supernormal period|The subnormal period, linked to the hyperpolarising afterpotential|C
+15|Many volatile general anaesthetics act partly by:|Dissolving into the bilayer and increasing its fluidity, altering ion-channel gating|Blocking the flip-flop of phosphatidylserine|Rigidifying the bilayer and trapping channels in the closed state|A
+16|Why do calcium channel blockers not weaken skeletal muscle?|Skeletal muscle has no Ca²⁺ channels, and so the blockers have no target in the membrane of the fibre|The drugs cannot cross the T-tubule membrane|Skeletal muscle releases Ca²⁺ from internal SR stores through a mechanical DHPR-RyR1 link, not via Ca²⁺ influx|C
+17|How much does a single action potential change the intracellular ion concentrations?|About half of the intracellular Na⁺ is replaced by each spike, which is why the pump must work continuously|About 10% of the intracellular K⁺ is lost in each spike, and this must be replaced before the next impulse|Only parts per million to about 0.03%, since only surface capacitor charge moves|C
+18|For the same small solute (D = 1 × 10⁻⁹ m²/s), approximately how long would diffusion across 1 cm of tissue take? (t = x²/2D)|13.9 minutes|13.9 hours|13.9 seconds|B
+19|Which patch-clamp configuration best measures the summated current of all channels in the entire cell?|Whole-cell|Outside-out|Inside-out|A
+20|According to Henneman's size principle, when walking at a gentle pace the nervous system recruits:|The largest fast-fatigable units first for efficiency|The smallest, fatigue-resistant motor units first, adding larger ones only as demand rises|Units are chosen at random from the pool, so that fatigue is spread evenly across all fibre types|B
+21|Why can a fast pulse fire the cell but a slow creeping depolarisation to the same level fail?|The membrane capacitance is larger for slow signals, so that more charge is needed to reach the threshold|Slow depolarisation recruits more K⁺ leak only through the pump|Slow depolarisation lets h-gates close and n-gates open before the m-gates can trigger a regenerative current|C
+22|A rectangular pulse of 20 mA lasts 200 µs. How much charge does one pulse deliver?|0.4 µC|4 µC|40 µC|B
+23|Lipid rafts are best described as:|Static, large crystalline patches that never exchange lipids|Thin, disordered regions of unsaturated phospholipids and low cholesterol that exclude signalling proteins|Thicker, ordered microdomains (10 to 200 nm) rich in cholesterol and sphingolipids that cluster signalling proteins|C
+24|The negative surface charge of red blood cells at pH 7.4 arises mainly from:|Cholesterol hydroxyl groups|Ionised carboxyl groups of sialic acid (and anionic phospholipids such as PS and PI)|Positively charged lysine residues of the cytoskeleton|B
+25|Why do demyelinated axons in multiple sclerosis fail with high-frequency trains?|Loss of myelin prolongs the refractory period, so rapid impulses cannot be sustained|Myelin loss causes spontaneous firing|Demyelination shortens the refractory period too much, so that axons fire spontaneously and then fail to relay trains|A
+26|[Figura: recupero FRAP, raggio w = 1 µm, mezzo recupero a 2 s] For the FRAP curve shown (bleached radius 1.0 µm, half-recovery time 2 s), what is D? (D = 0.224 w²/t½)|0.224 µm²/s|0.112 µm²/s|0.056 µm²/s|B
+27|Divalent cations such as Ca²⁺ and Mg²⁺ act on charged lipid head groups by:|Repelling them electrostatically, which lowers Tm by increasing the spacing between lipids and the disorder of the chains|Bridging them like chemical staples, raising Tm|Cleaving the glycerol backbone, which breaks lipids into fragments and so disrupts the bilayer entirely|B
+28|Smooth muscle holds force in the latch state at about 0.2 ATP units per minute versus about 60 for skeletal muscle. What is the saving factor and the mechanism?|About 300-fold; myosin heads dephosphorylate while attached and stay locked on actin|About 3-fold; fewer heads are attached|About 30-fold; heads detach quickly|A
+29|Electrotonic potentials are important because they:|Allow summation of synaptic inputs in dendrites even though they decay within millimetres|Carry signals over a metre without decrement|Are all-or-none, and so do not depend on the size of the stimulus or on the distance from the source|A
+30|A patient presents with weight loss, heat intolerance and a raised resting metabolic rate. Which indirect-calorimetry finding fits?|Reduced resting oxygen consumption with increased heat loss|Unchanged oxygen consumption but a falling RQ below 0.70|Elevated resting oxygen consumption reflecting increased mitochondrial O₂ use|C
+31|Which statement correctly explains why tetanic tension is 2 to 5 times greater than twitch tension?|Each cross-bridge generates more force per cycle during tetanus, because the filaments are stretched to a longer length|Constant high Ca²⁺ keeps troponin occupied and series elastic elements are fully stretched, so all force is transmitted externally|More motor units are recruited during tetanus than during a twitch, so that the total number of active fibres rises|B
+32|A wet pad lowers skin resistance from about 100 000 Ω·cm² to about 1 000 Ω·cm². For a 20 cm² electrode, what is the approximate resistance of wet skin?|50 Ω|5 Ω|5 000 Ω|A
+33|[Figura: pressione idrostatica capillare da 35 a 15 mmHg (lineare), pressione oncotica costante 25 mmHg] The graph shows capillary hydrostatic pressure falling from 35 to 15 mmHg while oncotic pressure stays at 25 mmHg. What is the net filtration pressure halfway along the capillary?|−10 mmHg|+10 mmHg|0 mmHg|C
+34|You wish to apply an intracellular second messenger to the cytoplasmic face of a patch of membrane. Which patch-clamp configuration is best?|Cell-attached|Inside-out|Outside-out|B
+35|[Figura: curva forza-pCa; punto A ≈ 0.3 µM (≈1%), B = 1 µM (50%), C ≈ 3 µM (≈98%)] In the force-pCa plot (K ≈ 1 µM, Hill coefficient about 3.5), which point corresponds to half-maximal force?|B|C|A|A
+36|Which ranking of melting temperature is correct?|DMPC < DOPC < DPPC < DSPC|DSPC < DPPC < DMPC < DOPC|DOPC < DMPC < DPPC < DSPC|C
+37|In TMS the magnetic field rises by 2 T in 150 µs. What is the average dB/dt?|About 300 T/s|About 1 300 T/s|About 13 000 T/s|C
+38|[Figura: diffusione passiva; assone A λ = 0.5 mm, assone B λ = 2 mm; 37% a λ] In the graph, axon A has λ = 0.5 mm and B has λ = 2 mm. At 2 mm from the stimulus, how much of the passive signal remains in each?|A about 2%; B about 37%|A about 37%; B about 2%|Both about 37%|A
+39|A boy has a severe bleeding disorder. His platelets fail to expose phosphatidylserine upon activation because TMEM16F is defective. This is:|Malignant hyperthermia, a calcium release defect|Scott syndrome, a scramblase defect|Hereditary spherocytosis, a tethering defect|B
+40|A glomerulus has Pgc = 55, Pbs = 15 and πgc = 30 mmHg, with Kf = 12.5 mL/min per mmHg. What is GFR?|125 mL/min|12.5 mL/min|1 250 mL/min|A
+41|Which structural statement matches the muscle type?|Smooth muscle has sarcomeres with a thin-to-thick ratio of about 2:1, whereas striated muscle has a ratio of 12 to 15:1|Striated muscle has a thin-to-thick filament ratio of about 2:1 whereas smooth muscle has about 12 to 15:1 and no sarcomeres|Cardiac muscle lacks sarcomeres and has a thin-to-thick ratio of about 12 to 15:1, like smooth muscle|B
+42|Why are KCl-filled microelectrodes used in the laboratory?|K⁺ is far more mobile than Cl⁻, so the electrode generates a large junction potential that helpfully offsets the cell|KCl is non-ionic and so cannot form diffusion potentials at the electrode tip, in contrast to NaCl|K⁺ and Cl⁻ have almost identical mobilities, so the junction (diffusion) potential is near zero|C
+43|The consequence of the very short Debye length in blood is that:|Cells carry no net charge|Electrostatic forces between cells act only at very short range|Cells repel each other from distances of tens of nanometres, so that electrostatic forces stabilise the suspension|B
+44|An electrosurgical tip of 0.01 cm² carries 0.5 A. What is its current density, and what happens at a 100 cm² return pad?|500 A/cm² at the tip; 50 mA/cm² at the pad|5 A/cm² at the tip; 0.5 mA/cm² at the pad|50 A/cm² at the tip; 5 mA/cm² at the pad|C
+45|Which myth about cholesterol does the lecture correct?|'Cholesterol fluidises membranes at every temperature' is correct, because it always disrupts packing of the chains|'Cholesterol raises the cooperativity of melting' is correct, because it makes the transition sharper and larger|'Cholesterol just stiffens membranes' is false: it prevents gel formation in the cold and restrains chaos in the heat|C
+46|In the strength-duration doorbell analogy, rheobase is:|The pulse width at twice the minimum current, which is the optimal duration for exciting a nerve with a short pulse|The minimum current that can ever excite, even with a very long pulse|The minimum pulse duration at any current, which is the width below which no stimulus can ever excite the nerve|B
+47|[Figura: scala corrente 50/60 Hz mano-mano (mA): A ≈ 0.5, B ≈ 5, C ≈ 10–16, D ≈ 35, E ≈ 90] On the scale shown, what happens at labelled point D (about 35 mA)?|Ventricular fibrillation in most people, as the current is large enough to disorganise the rhythm of the heart|Respiratory muscle paralysis (20 to 50 mA)|Threshold of perception, in which the person feels a tingling sensation at the point of contact only|B
+48|Why can interferential therapy deliver deep stimulation without burning the skin?|High frequencies are blocked by skin so that none reaches deep tissue, and the beat forms at the surface of the skin|The beat forms at the skin surface|Skin impedance falls at high frequency (about 80-fold lower at 4 000 Hz than at 50 Hz), and the low-frequency beat forms only where the currents cross|C
+49|A cell is found to have reached true thermodynamic equilibrium with its surroundings. Which statement follows from the lecture?|It has zero net mass and energy flux and can perform no biological work, equivalent to death|It sits at minimum entropy, far from equilibrium, sustained by metabolic input|It keeps a constant internal composition through continuous mass and energy throughput|A
+50|Curare paralyses skeletal muscle but the heart keeps beating because:|Cardiac muscle is voluntary|The heart has no acetylcholine receptors|It blocks somatic neuromuscular transmission, whereas cardiac pacemakers are intrinsically automatic|C
+#3
+1|[Figura: scala corrente 50/60 Hz mano-mano (mA): A ≈ 0.5, B ≈ 5, C ≈ 10–16, D ≈ 35, E ≈ 90] On the current threshold scale for 50/60 Hz, which labelled point is the let-go threshold?|C (about 10 to 16 mA)|E (about 90 mA)|A (about 0.5 mA)|A
+2|A red blood cell in an electric field in saline moves toward the:|Anode (+), because the cell carries a net negative surface charge|Neither electrode, because red cells are electrically neutral at the pH of blood and so do not move in a field|Cathode (−), because the red cell carries a net positive charge from the amino groups at pH 7.4 in saline|A
+3|[Figura: tre curve di contrazione su asse tempi log: A picco ≈ 20 ms, B picco ≈ 150 ms, C picco ≈ 3 s] The three twitch records are plotted on a log time axis. Which is smooth muscle and why?|B: intermediate, with about 50 ms latency and a twitch of 200 to 300 ms, because of a plateau|C: the slowest, with latency over 100 ms and duration from half a second to many seconds|A: the fastest, with 2 to 3 ms latency and a twitch of 10 to 100 ms, because of an elaborate SR|B
+4|Na⁺ channel inactivation during a clamp (voltage held at 0 mV) is best described as:|A built-in ball-and-chain plugging the pore even though the voltage still favours opening|Depletion of extracellular Na⁺|A return of the voltage sensor to its resting position|A
+5|Why does wetting the skin or applying a gel make it possible to use a much lower driving voltage?|Moisture charges the stratum corneum positively|Moisture raises the skin capacitance and blocks DC|Moisture dissolves the dry keratinised barrier and lowers resistance by about 100-fold|C
+6|The long effective refractory period (about 250 ms) of ventricular myocytes serves which functions?|Allows firing rates above 300 Hz|Allows tetanic summation to increase force|Prevents tetanus and re-entry arrhythmias and gives ventricles time to refill|C
+7|A defibrillator delivers 300 J in 5 ms. What is the average power?|600 W|60 kW|6 kW|B
+8|[Figura: curva forza-durata; la soglia scende da ~8 mA a un plateau di ≈ 1.5 mA; a 2× reobase (3 mA) la durata è ≈ 0.4 ms] From the strength-duration curve shown, what are the rheobase and chronaxie?|Rheobase 3.0 mA, chronaxie 0.4 ms|Rheobase 1.5 mA, chronaxie 3.0 ms|Rheobase 1.5 mA, chronaxie 0.4 ms|C
+9|Which membrane component occurs exclusively on the outer (exoplasmic) leaflet and serves as a recognition tag?|Glycolipids, such as ganglioside GM1|Cholesterol|Phosphatidylserine|A
+10|Which toxin-target pairing is correct?|Tetrodotoxin blocks Kv channels from inside; tetraethylammonium plugs Nav from outside|Both toxins bind sensor domains and prevent gating|Tetrodotoxin plugs the outer mouth of Nav channels; tetraethylammonium blocks the Kv pore from the inside|C
+11|Which lipid shape and structure pairing is correct?|Free fatty acids: single tail, cone shaped, form micelles|Phospholipids: single tail, cone shaped, form micelles|Detergents: two tails, cylinder shaped, form planar bilayers|A
+12|The combustion enthalpy of glucose is −2 808 kJ/mol (M = 180 g/mol). What does the per-gram value show about food labels?|About 506 kJ/g, which is why carbohydrate is the most energy-dense food|About 15.6 kJ/g, consistent with 16 to 17 kJ/g on labels, justifying bomb-calorimetry values for human diets via Hess's law|About 0.064 kJ/g, showing that the body extracts only a tiny fraction of the combustion energy of glucose|B
+13|[Figura: Tm di quattro lipidi: A 24 °C, B 41 °C, C 55 °C, D −17 °C] The bar chart shows Tm for four lipids: A (24 °C), B (41 °C), C (55 °C), D (−17 °C). One is DOPC and another is DPPC. Which assignment is correct?|C = DOPC and D = DPPC|A = DOPC and C = DPPC|D = DOPC and B = DPPC|C
+14|According to the lecture, the CEM43 rule states that each degree above 43 °C:|Has no effect until 60 °C|Doubles the rate of protein denaturation and cell death|Halves the rate of protein denaturation and cell death, so that tissue becomes more tolerant at higher temperatures|B
+15|A biochemistry paper uses ΔU = Q + W and reports W = −120 J for a reaction that absorbs 300 J of heat. Which interpretation is correct?|The system did 120 J of work on its surroundings and ΔU = +420 J|The surroundings did 120 J of work on the system and ΔU = +420 J|The system did 120 J of work on its surroundings and ΔU = +180 J|C
+16|In haemorrhagic shock glomerular capillary pressure falls from 55 to 45 mmHg (Pbs 15, πgc 30). What happens to filtration?|NFP becomes zero and filtration stops|NFP halves and GFR falls to about 62 mL/min|GFR is unchanged because the oncotic pressure compensates|A
+17|A toe is injured 1.5 m from the brain. A-delta fibres conduct at 15 m/s and C fibres at 1 m/s. What is the delay between the sharp and the dull pain?|1.5 s|1.4 s|0.1 s|B
+18|In 2D lipid membranes the diffusion coefficient of a protein depends only weakly on its size. What does the Saffman-Delbrück relationship predict?|D is independent of the radius, so all proteins diffuse equally|D is inversely proportional to radius, so a 10-fold larger protein diffuses ten times slower|D depends logarithmically on radius, so a 10-fold larger protein diffuses only about half as fast|C
+19|Serum protein electrophoresis is run at pH 8.6 because:|It is below the pI of all serum proteins, which makes them positively charged and migrate toward the cathode|It makes all proteins neutral, so that they separate by size only through the pores of the support medium|This is above the isoelectric point of all serum proteins, so all are negatively charged and migrate toward the anode|C
+20|Put the following steps of a twitch in the correct order: (1) DHPR voltage sensing, (2) action potential enters T-tubule, (3) RyR1 opens, (4) Ca²⁺ binds troponin C, (5) SERCA reuptake.|2, 1, 3, 4, 5|1, 2, 3, 4, 5|2, 3, 1, 5, 4|A
+21|Which two strategies raise λ?|Increasing axon diameter (lower Ri) and increasing membrane resistance (myelin)|Decreasing axon diameter (raising Ri) and decreasing membrane resistance, which both lengthen the path of the current|Increasing membrane capacitance and decreasing membrane resistance, so that less current is lost through the membrane|A
+22|In electroporation, the transmembrane voltage ΔV = 1.5·E·r·cosθ. For E = 1 kV/cm, r = 10 µm and θ = 0, what is ΔV?|15 V|0.15 V, which is below the 0.2 to 1 V threshold, so that the cell is unaffected by the applied field|1.5 V, above the 0.2 to 1 V pore-forming threshold|C
+23|[Figura: tre tracce: A 5 Hz (2 twitch isolati), B 12 Hz (twitch sommati), C 60 Hz (tetano fuso)] In the traces shown, which record represents fused tetanus?|A (5 Hz)|C (60 Hz)|B (12 Hz)|B
+24|Spontaneous flip-flop takes about 10 hours (36 000 s) and a flippase does it in 1 s. Using ΔΔG‡ = RT ln(rate enhancement) at 310 K, by about how much does it lower the barrier?|90 kJ/mol|10 kJ/mol|27 kJ/mol|C
+25|DPPC has Tm = 41 °C (314 K) and ΔH = 36 kJ/mol. What is ΔS of melting?|11.5 J/(mol·K)|114.6 J/(mol·K)|1 146 J/(mol·K)|B
+26|Which statement about diffusion potentials is correct?|They appear only when the diffusing ions have equal mobility|They arise when ions of different mobilities diffuse, separating charge until the electrical tether makes them travel together|They need an external battery|B
+27|Why do bicycles have gears from a muscle physiology viewpoint?|They reduce the number of motor units needed|They increase the efficiency of muscle from 25% to 100%|They adjust the external load so leg muscles operate near the optimal shortening velocity where power peaks|C
+28|The SERCA pump burns 1 ATP to move 2 Ca²⁺. How many millimoles of ATP are needed per litre to pump 1 mmol/L of Ca²⁺ back into the SR?|2 mmol/L|0.25 mmol/L|0.5 mmol/L|C
+29|In the picket-fence model, which description of molecular motion is correct?|Molecules are permanently trapped in a single compartment and cannot hop to a neighbouring compartment under any conditions|Molecules diffuse rapidly within compartments but hop only occasionally between them, slowing long-range diffusion|Molecules diffuse faster across the whole cell because the fences act as guides that channel their movement|B
+30|[Figura: clamp −65→0 mV; la corrente entrante rapida è sparita, resta una corrente uscente sostenuta] This trace was recorded after a drug was added: the fast inward current is gone but a sustained outward current remains. What was added?|A Na⁺/K⁺ pump inhibitor such as ouabain, which removes the gradient of Na⁺ and so abolishes the early current|Tetrodotoxin (or replacement of Na⁺ by choline)|Tetraethylammonium, which plugs the delayed rectifier K⁺ channels from the inside and leaves the Na⁺ current|B
+31|In Hill's model of accommodation, what happens to a ramp below the critical slope?|The threshold decreases to zero at the same rate, so that a spike is certain to occur once the ramp starts|The cell fires once per cycle|The threshold relaxes toward the membrane voltage at the same rate, so a spike is impossible|C
+32|[Figura: paziente ipoalbuminemico; pressione idrostatica da 35 a 15 mmHg, oncotica costante 15 mmHg] In this patient's capillary the plasma oncotic pressure is only 15 mmHg while hydrostatic pressure falls from 35 to 15 mmHg. What is expected at the venular end?|NFP = 0, so there is no net reabsorption and fluid accumulates, producing oedema|NFP = −10 mmHg, which is the normal net reabsorption of fluid at the venous end of a healthy capillary|NFP = +20 mmHg, causing massive reabsorption|A
+33|Which pairing of system and thermodynamic classification is correct?|A living cell that exchanges neither mass nor energy: isolated system|A sealed calorimeter exchanging only energy with its surroundings: closed system|An ideal thermos flask that exchanges only heat with the room: open system|B
+34|Hyperkalaemia can cause conduction block because:|It raises the Na⁺ equilibrium potential|Slow sustained depolarisation inactivates Na⁺ channels, like a slow ramp, without triggering a spike|It hyperpolarises axons|B
+35|Which event after the voltage step occurs last?|Capacitive transient|Peak of the inward Na⁺ current at about 0.5 ms|Peak of the delayed outward K⁺ current (several milliseconds)|C
+36|Where are action potentials regenerated in a myelinated fibre, and why is conduction fast?|At the nodes of Ranvier (1 000 to 2 000 Na⁺ channels/µm²); current shoots through the high-resistance, low-capacitance internode|Along the whole internode, because myelin contains Na⁺ channels|In the Schwann cell nucleus|A
+37|Match disorders to the muscle type: asthma and preterm labour; arrhythmia and heart failure; malignant hyperthermia and myasthenia gravis.|Smooth; cardiac; skeletal|Skeletal; smooth; cardiac|Cardiac; smooth; skeletal|A
+38|Lengthening a saturated acyl chain by two CH₂ groups changes Tm by roughly:|No change, because Tm depends only on the headgroup|An increase of 10 to 17 °C, because of added van der Waals contacts|A decrease of 10 to 17 °C, because of added chain flexibility|B
+39|Which pairing of transport mechanism and governing law is correct?|Osmosis: P = DmK/d; Trans-diffusion: van 't Hoff|Simple diffusion: Starling forces; Filtration: Fick's laws|Trans-diffusion: P = DmK/d; Osmosis: van 't Hoff; Filtration: Starling forces|C
+40|Hyperkalaemia endangers cardiac excitability because:|Sustained depolarisation inactivates Na⁺ channels, making the muscle unexcitable and prone to arrhythmia|Hyperpolarisation moves Vm further from threshold|It increases the electrochemical gradient for Na⁺ entry, so the muscle fires spontaneously and without control|A
+41|Which measures make therapeutic DC safe at the skin?|Wet, thick buffered pads, large electrode area, and current density kept below about 0.5 mA/cm²|Small electrodes with a high current density, because concentrating the current speeds up the effect on the target|Dry metal electrodes and high voltage|A
+42|Dinitrophenol (DNP) causes dangerous hyperthermia because it:|Opens ryanodine receptors and floods the cytosol with Ca²⁺|Carries H⁺ across the inner mitochondrial membrane, collapsing the proton-motive force so energy is dissipated as heat|Blocks the Na⁺/K⁺ pump and depolarises neurons|B
+43|[Figura: tre forme d'onda: W monofasica, X bifasica simmetrica, Y bifasica asimmetrica] Which waveform is unsafe for hours of stimulation, and why?|Pulse W: monophasic, so a net direct current flows and electrolysis can cause chemical burns|Pulse X: biphasic, because the polarity reversal itself generates acid and base at the electrode|Pulse Y: asymmetric, because its second phase has a smaller amplitude than the first|A
+44|The iris muscle contracts in finely graded fashion with each cell individually innervated. This is:|Unitary (visceral) smooth muscle|Multiunit smooth muscle|Cardiac muscle|B
+45|Extracellular Na⁺ falls ten-fold (145 to 14.5 mM) while E_Na was about +67 mV. Roughly what is the new ceiling on the spike peak?|About +9 mV|+67 mV|About −49 mV|A
+46|A stronger stimulus applied to a channel typically results in which change in the single-channel record?|A larger amplitude of each opening, with unchanged probability|A higher probability of opening, with unchanged amplitude of the open-state current|Graded openings with intermediate current levels|B
+47|Ouabain is applied to a neuron to poison the Na⁺/K⁺ pump. What is observed?|An immediate small depolarisation (loss of electrogenic current) followed by a gradual hours-long run-down of gradients|An immediate collapse of Vm to 0 mV within seconds|No change for hours as gradients run down slowly, then a sudden hyperpolarisation as the stores of ATP are exhausted|A
+48|At rest cytosolic Ca²⁺ is about 50 nM. After RyR1 opening it reaches about 5 µM. What is the approximate fold increase?|10|1 000|100|C
+49|A defibrillator uses a capacitor rather than a direct battery discharge because:|It stores energy slowly and releases it in about 5 ms as a synchronised shock that depolarises all heart cells|A capacitor produces a long gentle current over 100 ms, which depolarises the heart cells one after the other|A battery cannot store any energy, and so it has to be replaced after every shock delivered to the patient|A
+50|How does hypocalcaemia produce tetany according to the lecture?|Low Ca²⁺ closes Na⁺ channels, preventing spikes|Less Ca²⁺ screening of fixed negative charge near voltage-gated channels shifts gating so they open with smaller depolarisation|Low Ca²⁺ increases membrane resistance|B
+#4
+1|[Figura: circuito con tre conduttanze: K⁺ g = 10 nS, E = −95 mV; Na⁺ g = 1 nS, E = +67 mV; Cl⁻ g = 5 nS, E = −64 mV] In this circuit with a chloride pathway added, what is the resting potential?|−80 mV|−66 mV|−75 mV|C
+2|Which statement about the Na⁺/K⁺ pump and the spike is a myth?|The pump slowly restores ion gradients after spikes|The pump actively generates the electrical upstroke|A spike alters only parts-per-million of ion concentrations|B
+3|Why does relaxation of a twitch take longer than contraction?|Cross-bridges detach spontaneously only after several hundred milliseconds, regardless of the cytosolic calcium level|Calcium release is passive and explosive, whereas pumping it back into the SR requires ATP-driven SERCA pumps working against a gradient|Calcium leaves the SR slowly through leak channels but is pumped back instantly|B
+4|Why is capillary spacing in tissue only 50 to 100 µm?|Diffusion time grows linearly with distance, so 1 cm would take only seconds|Capillaries are spaced to match the Debye length of the endothelium|Diffusion time grows with the square of distance, so tissue much beyond about 200 µm from a capillary becomes hypoxic|C
+5|Which adaptation pairing is correct?|Skeletal: satellite-cell repair; cardiac: hypertrophy only, with scar after infarction; smooth: hypertrophy and hyperplasia|Cardiac: hyperplasia and regeneration; smooth: no growth|Skeletal: no regeneration after injury; smooth: satellite cells repair damage and restore normal muscle fibres|A
+6|Which statement about fever and hypothermia matches the lecture?|Fever is a regulated hypothalamic set-point rise that actively increases metabolic heat generation; hypothermia occurs when heat loss exceeds maximum heat production|Fever is a failure of heat dissipation at an unchanged hypothalamic set-point; hypothermia is a loss of the open-system boundary of the body|Fever occurs when the body approaches thermodynamic equilibrium; hypothermia is a fall of ΔU to zero|A
+7|A resistance vessel's radius is halved with the same pressure drop and length. According to Hagen-Poiseuille (Q ∝ r⁴), flow falls to:|1/2 of its original value|1/16 of its original value|1/4 of its original value|B
+8|Which molecule would cross the lipid bilayer by simple diffusion with the least difficulty?|Potassium ion|A large charged polar molecule such as a nucleotide|Oxygen|C
+9|Why do T-tubules exist in skeletal muscle fibres?|They produce ATP for the cross-bridge cycle by oxidative phosphorylation in the centre of the muscle fibre|Calcium diffusing from the surface would need about 2.5 s to reach the centre, far longer than a 20 to 100 ms twitch|They store calcium for release in the sarcoplasmic reticulum during each action potential in the fibre|B
+10|[Figura: potenziale d'azione con punti 1 (riposo), 2 (salita), 3 (picco), 4 (ripolarizzazione), 5 (undershoot); soglia −55 mV] On the trace, what is happening at point 2 on the upstroke?|Hyperpolarising current dominating|A regenerative loop in which Na⁺ influx depolarises the membrane and opens more Na⁺ channels|Closure of Na⁺ channels by their h-gates|B
+11|Skin impedance at 50 Hz is 800 Ω and falls as 1/f. What is the estimated impedance at 4 000 Hz?|1 Ω|100 Ω|10 Ω|C
+12|A single unmyelinated fibre conducting at 90 m/s would be about 9 mm thick. What does this tell us?|Unmyelinated speed scales poorly (√d), so myelin evolved to save space|Speed scales linearly with diameter in unmyelinated axons|Squid axons are myelinated|A
+13|Which selectivity filter description is correct?|Both use the TVGYG signature sequence|Cav: DEKA ring; Nav: EEEE ring|Cav: ring of four glutamates (EEEE) binds Ca²⁺ with extreme affinity; conduction needs a second Ca²⁺ to repel the first. Nav: DEKA ring|C
+14|[Figura: tre bilayer: X catene ssature dritte, Y catene piegate (insature), Z catene dritte + colesterolo] The bilayer drawings show three membranes: X with straight saturated chains, Y with kinked chains, Z with straight chains plus cholesterol (orange). Which statement is most likely true at 37 °C?|Z is the most fluid because cholesterol always fluidises membranes at every temperature, and Y is intermediate|Y is the most fluid, X is the most tightly packed, and Z is intermediate with restricted chain motion|X is the most fluid because straight chains slide past each other|B
+15|Which description of the length constant λ is correct?|The distance over which the action potential falls to 37%|The distance over which a passive signal falls to 37% of its initial value; larger λ means a signal travels farther|The time taken for the membrane to reach 63% of its final value after a step of current is applied|B
+16|In the Frye-Edidin experiment, why did mixing of mouse and human surface labels within about 40 minutes prove the fluid nature of membranes?|Mixing was not blocked by ATP-synthesis inhibitors, so proteins diffused passively|Mixing required ATP, showing active transport of proteins|Mixing occurred only at low temperature, showing gel-phase diffusion|A
+17|Anti-epileptic drugs such as phenytoin are effective in seizures (200 Hz) but spare normal firing (10 Hz). Why?|They bind resting channels strongly|They shorten the refractory period|They bind Na⁺ channels that are open or inactivated, which are more prevalent at high firing rates|C
+18|More than 99% of released calcium is bound. Which proteins capture it?|Troponin C, parvalbumin, and ATP and SR proteins|Tropomyosin and actin|Calsequestrin and calmodulin only, since these are the only high-capacity calcium binding proteins in the cytosol|A
+19|Which double-layer model is the modern accepted standard?|Gouy-Chapman: a purely diffuse cloud with no boundary|Stern: a compact bound layer followed by a diffuse thermal cloud|Helmholtz: a rigid parallel capacitor|B
+20|In the GHK equation the Cl⁻ concentration ratio is written inverted ([Cl⁻]in on top) relative to K⁺ and Na⁺. Why?|Cl⁻ carries a valence of −1, so the sign of the logarithm inverts its ratio|Chloride is pumped out and therefore always lower inside|Chloride permeability is lower than that of K⁺|A
+21|[Figura: twitch con contrazione normale (picco ≈ 45 ms) ma fase di rilasciamento molto prolungata] The trace shows a twitch with a markedly prolonged relaxation phase but a normal contraction phase. Which condition is most consistent?|Malignant hyperthermia|Brody disease (SERCA1 deficiency)|Myasthenia gravis, an autoimmune loss of acetylcholine receptors that weakens the contraction of the twitch|B
+22|Why are DPPC liposomes used as thermosensitive drug carriers?|They melt near 41 °C, remaining stable at 37 °C but releasing drug in locally heated tumour zones|They remain stable at all temperatures up to 60 °C and release their drug only on contact with serum proteins|They melt near 4 °C and release drug in refrigerated tissue, remaining intact at normal body temperature|A
+23|Why can a slowly rising current fail to excite a nerve although it reaches a high amplitude?|The nerve has no Na⁺ channels|Slow currents are always below the rheobase, because the rheobase rises in proportion to the duration of the ramp|Accommodation: Na⁺ channel inactivation and K⁺ opening keep pace with depolarisation, so the threshold rises|C
+24|Which element of the clamp cheat sheet is not caused by an ion channel?|The late outward current|The capacitive transient|The early inward current|B
+25|At low pH the amino groups on a surface become NH₃⁺. What is the effect on net charge?|The surface becomes more negative|No change|The surface becomes less negative (more positive)|C
+26|Diabetes insipidus can arise when ADH fails or AQP2 is mutated. What is the physiological explanation?|AQP2 is not inserted in collecting-duct membranes, so water is not reabsorbed and dilute urine is lost|Glomerular filtration pressure rises, producing excess filtrate|Oncotic pressure falls, causing peripheral oedema|A
+27|In DC electrophoresis through tissue, why do large proteins migrate more slowly than small ions?|Large proteins carry no charge, so that they cannot be moved by the field and only diffuse through the tissue|The tissue matrix acts as a porous sponge in which large molecules get tangled|Small ions are blocked by the matrix|B
+28|Lidocaine abolishes pain signals mainly by:|Opening K⁺ channels, which hyperpolarises the nerve and so raises its threshold above the reach of normal stimuli|Inhibiting capacitive currents, so that the membrane can no longer be charged to threshold by a stimulus|Binding Na⁺ channels in the open or inactivated state, jamming the doorway|C
+29|Tight junctions in epithelia keep apical and basolateral membrane proteins from mixing. This is an example of:|A solid fence restricting lateral mobility (epithelial polarity)|An active capping process driven by actin and myosin that sweeps proteins to one pole of the cell|Spontaneous flip-flop between leaflets|A
+30|The Singer-Nicolson (1972) fluid mosaic model proposes that:|A rigid lipid layer is sandwiched between two continuous protein sheets|Lipids are fixed in a crystalline array while proteins diffuse freely|Proteins float as mosaic tiles in a two-dimensional liquid lipid solvent|C
+31|[Figura: curva I-V, punto di intersezione (reversal) a +50 mV; il punto P a +20 mV ha corrente negativa (entrante)] The I-V curve shown has a crossing point at the reversal potential (+50 mV). What does point P (at 20 mV) show?|A net outward current, because the voltage is positive|No current because the channels are closed|A net inward current, because the chemical force still exceeds the electrical force below the reversal potential|C
+32|A ventilated ICU patient receives feeding guided by an indirect-calorimetry metabolic cart. Which pair of errors does this prevent?|Overfeeding (respiratory muscle wasting) and underfeeding (hepatic steatosis)|Overfeeding (hypercapnia, hepatic steatosis) and underfeeding (respiratory muscle wasting, delayed weaning)|Overfeeding (delayed weaning, hepatic steatosis) and underfeeding (hypercapnia, respiratory muscle wasting)|B
+33|Why is the measured zeta potential smaller in magnitude than the true surface potential?|The cell membrane absorbs part of the potential, so that less of the surface potential reaches the slipping plane|Zeta is measured in a different solvent from that used for the surface potential, and so the two cannot be compared|Counter-ions in the Stern layer already partially screen the surface charge before the slipping plane|C
+34|Temperatures above 41 to 42 °C (hyperthermia) damage membranes mainly through:|Melting ordered lipid domains, denaturing embedded proteins and increasing leakiness|Raising Tm of all lipids above body temperature|Freezing the domains into gel and halting diffusion|A
+35|Which mechanisms contribute to the hyperpolarising afterpotential (AHP)?|A persistent Na⁺ current and Cl⁻ efflux, which hyperpolarise the membrane by loss of negative charge|Lingering K⁺ conductance, Ca²⁺-activated K⁺ channels (SK/BK) and electrogenic pump overdrive|Release of K⁺ from the narrow periaxonal space, which shifts E_K positive and so hyperpolarises the cell|B
+36|The caloric equivalent of oxygen used to convert V̇O₂ into energy expenditure is best described as:|About 4.18 J per litre of O₂, the specific heat of water|Exactly 9 kcal per litre of O₂ irrespective of substrate|Roughly 4.85 to 5.0 kcal per litre of O₂, varying slightly with the substrate mix identified by RQ|C
+37|Why is dilation of a failing ventricle self-reinforcing?|Larger radius raises wall tension (T = P × r), so the muscle works harder, fatigues, and dilates further|Dilation increases the number of sarcomeres in parallel, which thickens the wall and raises the force of each beat|Larger radius lowers wall tension (T = P × r), so the muscle works less and the heart recovers its normal size|A
+38|Using the CEM43 rule (each degree above 43 °C doubles damage rate), 5 minutes at 47 °C is equivalent to how many minutes at 43 °C?|10 min|80 min|20 min|B
+39|Anode break excitation occurs because after a strong hyperpolarising current is switched off:|Na⁺ channels are fully inactivated after the current is switched off, so that the membrane is slow to depolarise|Inactivation (h) has been removed and K⁺ (n) gates are closed, so the membrane overshoots rest to threshold|The pump reverses|B
+40|A non-selective cation channel (conductance 20 pS, reversal potential 0 mV) is recorded at −60 mV. What is the unitary current?|−1.2 pA|−3.0 pA|+1.2 pA|A
+41|Which statement is a myth?|Action potentials lose amplitude as they travel along a long nerve|Only passive electrotonic signals decay with distance|Myelin lowers capacitance as well as raising resistance|A
+42|[Figura: transiente di Ca²⁺ citosolico su asse log, sale rapidamente di ~100 volte poi decade in ~100 ms] The graph shows a cytosolic Ca²⁺ transient on a log axis. Which description is most accurate?|Free Ca²⁺ stays elevated for the entire twitch and only then falls, so that it follows the shape of the action potential|Free Ca²⁺ rises about 100-fold within a few milliseconds, then falls back as SERCA and buffers act|Ca²⁺ rises about 2-fold over several seconds|B
+43|Which description of the frequency map zones is correct?|All frequencies produce identical effects|Below 1 kHz stimulation; 1 to 100 kHz transition with decreasing stimulation and rising heating; above 100 kHz pure heating|Below 1 kHz heating; 1 to 100 kHz transition; above 100 kHz stimulation of nerve and muscle by the current|B
+44|Match each channelopathy to its channel: cystic fibrosis; long QT syndrome; malignant hyperthermia.|hERG (K⁺); CFTR (Cl⁻); Cav1.1 (Ca²⁺), in the order cystic fibrosis, long QT, malignant hyperthermia|RyR1 (Ca²⁺); CFTR (Cl⁻); hERG/KCNQ1 (K⁺), in the order cystic fibrosis, long QT, malignant hyperthermia|CFTR (Cl⁻); hERG/KCNQ1 (K⁺); RyR1 (Ca²⁺)|C
+45|[Figura: mappa frequenza (log): A 50 Hz, B 5 kHz (transizione), C 500 kHz, D 2.45 GHz (riscaldamento)] Which labelled point lies in the pure heating zone and corresponds to electrosurgery?|C (500 kHz)|A (50 Hz)|B (5 kHz)|A
+46|[Figura: impulso Y = +10 unità per 1 ms poi −5 unità per 2 ms] Pulse Y has a +10 unit pulse of 1 ms followed by a −5 unit pulse of 2 ms. Is it safe?|No, because the negative phase is longer|No, because the two phases have different amplitudes|Yes, it is asymmetric but charge balanced (10 × 1 = 5 × 2), so net DC is zero|C
+47|Iontophoresis works mainly by which physical principle?|Like charges repel: the electrode of the same sign as the drug pushes it through the skin|Opposite charges attract the drug through the skin|Heating of the skin opens pores|A
+48|The FTIR symmetric CH₂ stretching band shifts upward by 2 to 3 cm⁻¹ when a bilayer moves from gel to fluid. This indicates:|Loss of hydration of the head group, which pulls the CH₂ groups into tighter contact|Increased all-trans packing of the chains, with a smaller cross-sectional area per lipid|Increased gauche conformers and chain disorder|C
+49|Which cell type and mechanism pair is correct?|Skeletal muscle (−80 to −90 mV): large Cl⁻ conductance via ClC-1 stabilises a deep resting state|Red blood cells (−70 mV): a K⁺-dominated leak that is identical to that of neurons, with Na⁺ channels at rest|Astrocytes (−80 to −90 mV): high Na⁺ leak via Nav channels|A
+50|Which myth about smooth muscle is corrected in the lecture?|Smooth muscle is not a weak version of skeletal muscle: it generates comparable force per area (10 to 30 N/cm²) slowly and economically|Smooth muscle generates ten times less force per area|Smooth muscle is faster than skeletal muscle, because its simple structure allows it to cycle at a higher rate|A
+#5
+1|[Figura: DSC, campione A picco stretto e alto, campione B picco largo e basso, stessa Tm] The DSC traces show Sample A (narrow peak) and Sample B (broad peak at the same Tm). What is the most likely difference?|B is more cooperative because broad peaks mean more lipids melt together, whereas A has a smaller cooperative unit|A is more cooperative; B has a smaller cooperative unit, for example because cholesterol or protein was added|A has a higher enthalpy of melting simply because its peak is taller and narrower, whereas B contains less lipid|B
+2|A pacemaker delivers about 10 µJ per beat at 70 beats per minute. What energy does it use per year (about 525 600 minutes), roughly?|3.7 J|37 000 J|370 J|C
+3|K⁺ (crystal radius 0.133 nm) passes through a K⁺ channel but the smaller Na⁺ (0.095 nm) does not. What is the explanation?|Carbonyl oxygens are spaced to replace the K⁺ hydration shell; Na⁺ is too small to contact them, so stripping its water is too costly|Na⁺ is repelled by a fixed positive charge at the mouth of the pore, which favours the larger K⁺ ion|The pore is narrow enough to act as a simple size sieve that excludes Na⁺ because it is bigger when hydrated|A
+4|A 300 mOsm/L urea solution is isosmotic with plasma. Placed around red blood cells it is:|Isotonic, because the osmolarity is equal|Hypotonic, because urea crosses the membrane (σ = 0) and water follows it in|Hypertonic, because urea is a small solute|B
+5|Ventricular muscle has an effective refractory period of 250 ms. What is its maximum theoretical rate in beats per minute?|240 bpm|60 bpm|2 400 bpm|A
+6|Cholera toxin specifically binds ganglioside GM1. What does this illustrate?|Cholera toxin enters through cholesterol flip-flop|Toxins bind only to inner-leaflet phosphatidylserine|Pathogens can exploit outer-leaflet glycolipid architecture|C
+7|Defects in tethering of membrane proteins to the underlying cytoskeleton are associated with which clinical condition?|Scott syndrome|Hereditary spherocytosis|Neonatal respiratory distress syndrome|B
+8|[Figura: scala corrente 50/60 Hz mano-mano (mA): A ≈ 0.5, B ≈ 5, C ≈ 10–16, D ≈ 35, E ≈ 90] On the scale shown, which labelled point is ventricular fibrillation (macroshock)?|B (about 5 mA), where the current is large enough to produce ventricular fibrillation in a susceptible person|E (about 75 to 100 mA)|D (about 35 mA), where the heart enters ventricular fibrillation in most people after a hand-to-hand current|B
+9|According to Pflüger's law, a muscle twitch under the cathode occurs mainly:|At make (when the current is switched on), because the nerve is depolarised and excitability rises|At break (when the current is switched off)|Only while the current is at steady state|A
+10|[Figura: profilo del potenziale vs distanza dalla superficie: punto 1 superficie (−60 mV), 2 piano di Stern (−30), 3 piano di scorrimento (≈ −20), 4 strato diffuso (≈ −11)] In the potential profile shown, which point is the zeta potential?|Point 3, the potential at the slipping plane|Point 2, the potential at the Stern plane|Point 1, the potential at the surface|A
+11|Compared with an unmyelinated fibre, a myelinated fibre has an approximately 1 000-fold lower energy cost because:|Myelin produces ATP for the axon by glycolysis in the internode, which supplies the pump in the node of Ranvier|Na⁺ entry is restricted to the nodes, so far less Na⁺ must be pumped out|The pump works faster in myelinated fibres, so that the same amount of Na⁺ entry costs far less ATP per unit length|B
+12|Which statement about the slipping plane is correct?|It separates fluid that travels with the cell from fluid left in the bulk, like a snowplough dragging a layer|It is located inside the lipid bilayer, where the lipid tails move relative to the aqueous layer outside|It marks the true surface of the membrane|A
+13|Which innervation ratios correctly match the muscle function?|Eye muscles: 1 000 fibres per neuron; quadriceps: 3 fibres per neuron|All muscles: 1 neuron to about 100 fibres|Eye and finger muscles: 1 neuron to 3 to 10 fibres; calf and quadriceps: 1 neuron to 1 000 to 2 000 fibres|C
+14|How does warming the tissue affect refractoriness?|It shortens the Na⁺ recovery time constant, so the refractory period ends sooner|It has no effect because inactivation is voltage independent only|It lengthens the refractory period|A
+15|Match each abnormal state with its cause: cramps/tetany; contracture; rigor mortis.|Hyperexcitable nerves with low Ca²⁺ or Mg²⁺; sustained Ca²⁺ release without action potentials; no ATP to detach myosin|Sustained Ca²⁺ release; no ATP; hyperexcitable nerves|No ATP to detach myosin (cramps/tetany); hyperexcitable nerves with low Ca²⁺ (contracture); sustained Ca²⁺ release (rigor)|A
+16|Thermal energy at body temperature is about 2.6 kJ/mol, whereas the dehydration penalty for moving an ion into the hydrocarbon core is about 170 kJ/mol. The penalty is roughly how many times larger?|6 times|650 times|65 times|C
+17|Using π = i c R T, what is the osmotic pressure of 300 mOsm/L plasma at 310 K (R = 8.314 J/(mol·K))?|77 kPa|7 730 kPa|773 kPa|C
+18|An axon poisoned with a Na⁺/K⁺ pump blocker can still fire thousands of times. What does this show?|Spike generation relies on stored passive gradients; the pump is the slow maintenance crew|The pump generates the upstroke directly from stored ATP, so poisoning it should have stopped firing at once|Spikes require continuous ATP hydrolysis for each impulse, so firing should stop within a few impulses of poisoning|A
+19|Which protein is the calcium sensor on the thin filament?|Troponin C|Calmodulin|Tropomyosin|A
+20|Sulfonylureas stimulate insulin release by blocking K⁺ outflow in β-cells. What is the sequence?|Increased Cl⁻ conductance, depolarisation, insulin secretion|Reduced K⁺ conductance, hyperpolarisation, closed Ca²⁺ channels, insulin secretion|Reduced K⁺ conductance, depolarisation, voltage-gated Ca²⁺ entry, insulin secretion|C
+21|A person holds a heavy bag perfectly still. Which statement is correct?|No energy is consumed because no external work is done, since work equals force multiplied by distance moved|External work is zero, but cross-bridges cycle and ATP is consumed, releasing the energy as heat|External work is positive because force is exerted, and so the muscle uses ATP in proportion to the load|B
+22|Why is DPPC particularly important in lung surfactant?|It forms micelles that dissolve mucus|Its high Tm lets it form a rigid condensed film on compression, lowering surface tension and preventing alveolar collapse|Its low Tm keeps the alveolar film fluid at all compressions|B
+23|A patient develops rigidity, high temperature and acidosis after halothane anaesthesia. What is the defect and the rescue drug?|RyR1 (or Cav1.1) hypersensitivity causing uncontrolled Ca²⁺ release; dantrolene blocks RyR1|SERCA1 deficiency, which delays relaxation and is treated with thapsigargin, a blocker of the calcium pump|A troponin C mutation, which increases calcium sensitivity and is treated with caffeine to restore the normal tone|A
+24|Using the physics convention ΔU = Q − W, a system absorbs 300 J of heat and does 120 J of work on its surroundings. What is ΔU?|+180 J|+420 J|−180 J|A
+25|A red cell (inactive volume fraction b = 0.3) is placed in 200 mOsm/L saline. Using V/V₀ = b + (1 − b)(300/π) and a critical haemolytic volume of 1.5 to 1.6, what happens?|V/V₀ ≈ 0.75, so it shrinks|V/V₀ ≈ 1.35, above the critical haemolytic volume, so it lyses|V/V₀ ≈ 1.35, below the critical haemolytic volume, so it swells but survives|C
+26|Which pair is correct for the molecular switch?|Smooth muscle uses troponin C as its calcium sensor; striated muscle uses calmodulin to activate MLCK|Striated muscle: Ca²⁺ binds troponin C on the thin filament; smooth muscle: Ca²⁺-calmodulin activates MLCK, which phosphorylates myosin|Both use MLCK|B
+27|[Figura: potenziale d'azione, punto 5 = undershoot dopo la ripolarizzazione] On the trace, what causes the undershoot at point 5?|Cl⁻ influx through voltage-gated channels|Persistent Na⁺ channel opening|Delayed closure of K⁺ channels, with the membrane transiently approaching E_K|C
+28|As winter approaches, bacteria and plants adjust their membrane lipids. Which change preserves fluidity?|Replacing unsaturated chains with longer saturated chains|Replacing straight saturated chains with shorter, kinked unsaturated chains|Doubling the cholesterol-to-phospholipid ratio in bacterial membranes|B
+29|[Figura: tre curve di contrazione su asse log: A latenza 2–3 ms, B latenza ≈ 50 ms e twitch 200–300 ms, C latenza >100 ms] In the plot shown, which record best fits cardiac muscle?|C: latency over 100 ms|B: latency about 50 ms and twitch about 200 to 300 ms|A: latency 2 to 3 ms|B
+30|Bernstein's single-ion (K⁺-only) hypothesis of 1902 failed because:|The resting potential (about −70 mV) was less negative than E_K, and the action potential overshot into positive territory|It did not predict dependence on extracellular K⁺|The resting potential was more negative than E_K, and the spike amplitude was too small|A
+31|Lowering the pH of the cell suspension toward the isoelectric point will:|Have no effect on zeta because sialic acid is permanently charged|Increase the negative zeta potential|Protonate carboxyl groups, reduce the magnitude of zeta, and promote aggregation|C
+32|Why does 27 MHz shortwave diathermy reach deep muscle whereas higher frequencies heat superficial tissue?|Penetration depends on frequency and water content: higher frequencies are absorbed by dielectric loss in watery tissue|Water content has no effect on penetration, which depends only on the geometry of the electrodes applied|Higher frequencies penetrate further in muscle, since the water molecules cannot follow the field at high frequency|A
+33|A thin 1 µm unmyelinated axon has λ ≈ 0.22 mm. About how much passive signal remains 0.66 mm from the source?|About 14%|About 5%|About 37%|B
+34|A membrane has 2 000 channels, each with Po = 0.1 and unitary current −2 pA. What is the expected whole-cell current?|−40 pA|−4 000 pA|−400 pA|C
+35|[Figura: curva soglia-intervallo; regioni P (0–1 ms, soglia altissima), Q, R (soglia <1), S] In the strength-interval curve shown, which region represents the absolute refractory period?|Region S|Region P|Region Q|B
+36|SAR is defined as absorbed power per unit mass and depends on:|Tissue conductivity and the square of the electric field, divided by tissue density (σE²/ρ)|The magnetic field only|Photon energy only|A
+37|How does a cis double bond change membrane behaviour?|It straightens the chain so lipids pack tightly and fluidity falls|It adds a charge to the tail, increasing hydrophilicity of the core|It introduces a roughly 30° kink that pushes neighbours apart, increasing fluidity|C
+38|Why can't ionic behaviour be dissected during a natural action potential?|The membrane is impermeable until threshold|Intracellular electrodes block the channels|Voltage and ion flow form a feedback loop: channels change voltage, which in turn changes the channels|C
+39|What is the counter-electromotive force (CEMF) in tissue exposed to constant DC?|The resting potential of the cell membrane, which is constant and independent of the current in the tissue|A polarisation voltage from accumulated charge that acts like a battery wired in reverse|A thermal voltage caused by Joule heating|B
+40|Use-dependent block means:|A rapidly firing nerve is blocked more than a quiet nerve because the doors open more often|Quiet nerves are blocked first, because the drug has free access to closed channels at the resting potential|The drug is used up with time, so that the degree of block falls steadily during a prolonged period of firing|A
+41|Direct current moves preferentially through which tissues?|Air-filled spaces such as the lung|Salty fluids with low resistivity such as cerebrospinal fluid and blood plasma|Dry skin and adipose tissue|B
+42|A person ingests 10.5 MJ per day, loses 9.8 MJ as heat and performs 0.2 MJ of external work. What is the daily change in stored energy?|+0.7 MJ|+0.5 MJ|−0.5 MJ|B
+43|Above about 30 mol% cholesterol, the bilayer's sharp melting transition disappears. The resulting phase is:|A true gel with all-trans chains, high order and very slow lateral diffusion, as in the pure lipid below its Tm|Ripple phase, with periodic buckling of the bilayer surface and slow lateral diffusion of lipids in the plane|Liquid-ordered (Lo), with extended chains like a gel but lateral diffusion nearly as fast as a fluid|C
+44|Why does lateral diffusion in membranes make receptor signalling efficient?|Proteins move faster than lipids, so they collide quickly|Receptors are carried to their effectors by ATP-driven flippases, which move them across the bilayer within milliseconds|2D random walks bring receptors and effectors together quickly, enabling dimerisation|C
+45|[Figura: studio di conduzione motoria, distanza polso–gomito 240 mm; inizio risposta: polso 3 ms, gomito 8.2 ms] In this nerve conduction study, what is the conduction velocity and its interpretation (normal median nerve above 50 m/s)?|About 130 m/s, supernormal|About 46 m/s, slower than normal, suggesting focal slowing from demyelination or entrapment|About 46 m/s, within the normal range, so that there is no evidence of nerve damage in this segment|B
+46|Cardiac muscle behaves as a functional syncytium because:|Cells branch and connect end to end through gap junctions that spread the electrical signal|Each cell has its own motor neuron|Fibres fuse into long multinucleate cells, as in skeletal muscle, so that the whole organ contracts as a single cell|A
+47|At the peak of the action potential PNa/PK rises to 20 (PCl/PK 0.45). With the same concentrations (K⁺ 4/140, Na⁺ 145/12, Cl⁻ 110/10 mM out/in, 61.5 log), what is Vm?|+67 mV|+51 mV|−69 mV|B
+48|[Figura: VO₂ e VCO₂ (L/min): paziente X 0.30/0.21; Y 0.25/0.25; Z 0.30/0.285] Using the bar chart shown, what is the respiratory quotient of Patient Z and how is it interpreted?|1.05, pure carbohydrate with lipogenesis|0.95, almost pure fat oxidation|0.95, a mixed fuel supply weighted strongly toward carbohydrate|C
+49|Which drug-effect pairing on the action potential is correct?|TTX prolongs the repolarisation by blocking K⁺ channels, whereas TEA abolishes the upstroke by blocking Na⁺ channels|Both drugs abolish the spike, because each blocks one of the two channel types needed for a regenerative impulse|TTX abolishes the upstroke; TEA leaves the upstroke but prolongs repolarisation|C
+50|To deliver positively charged lidocaine by iontophoresis, the drug pad should be placed under the:|Anode (+), which repels the cation into the tissue|Cathode (−), which attracts the cation into the tissue|Either electrode, because polarity does not matter|A
+#6
+1|[Figura: isoterma di Langmuir: 1 salita iniziale tipo gas, 2 plateau piatto (≈ 10 mN/m), 3 regione ripida solida, 4 fine] On the Langmuir isotherm shown, which region corresponds to the liquid-expanded to liquid-condensed coexistence analogous to bilayer chain melting?|The flat plateau labelled 2|The steep solid region labelled 3|The initial gas-like rise labelled 1|A
+2|[Figura: schema dell'impulso che si propaga: dietro = canali Na⁺ inattivati; spike ora; davanti = a riposo] Why does the action potential not travel backwards behind its own wavefront?|The pump hyperpolarises the trailing region, which is why the membrane behind the impulse cannot be re-excited|The trailing membrane is absolutely refractory with Na⁺ channels inactivated|Current only flows forward in axons, because the axoplasm is a one-way conductor along its length|B
+3|Which statement about Tm and real cell membranes is correct?|Real membranes are complex mixtures and show broad, composition-dependent transitions rather than a single sharp Tm|Cholesterol sharpens the transition and increases the cooperativity of melting so that real membranes show a single narrow Tm|A single sharp Tm defines every real cell membrane because all of them contain only one lipid species|A
+4|Why does a pulsed field at 1 kV/cm destroy a 10 µm cancer cell but spare a 1 µm bacterium?|Bacteria are always resistant to electric fields|ΔV is independent of cell size, so both cells reach 1.5 V and are destroyed at the same field strength|ΔV scales with radius, so the bacterium reaches only about 0.15 V, below the threshold|C
+5|[Figura: potenziale d'azione con punti 1–5; il punto 4 è sulla fase discendente] On the action potential trace, which statement about point 4 (repolarisation) is correct?|Na⁺ channels have inactivated and K⁺ efflux restores negativity|The Na⁺/K⁺ pump is driving the potential back toward rest|Na⁺ channels are opening fastest at this point|A
+6|Which statement about the diffusion-time scale of a lipid versus a protein across a 10 µm cell is correct?|A lipid takes about 42 minutes; a protein takes about 25 s|Both take about 25 s because Saffman-Delbrück predicts equal speeds|A lipid with D = 1 µm²/s takes about 25 s; a protein with D = 0.01 µm²/s takes about 42 minutes|C
+7|[Figura: tre tracce: A 5 Hz, B 12 Hz (twitch sommati, rilasciamento incompleto), C 60 Hz (tetano fuso)] In the traces shown, record B (12 Hz) is best described as:|A series of isolated twitches with complete relaxation|Fused tetanus|Unfused tetanus with wave summation: each twitch starts before the previous has fully relaxed|C
+8|Ion transport through two ionophores is measured at falling temperatures. Transport by X collapses once the membrane freezes below Tm, whereas transport by Y is unaffected. Which assignment is correct?|X is a mobile carrier (valinomycin) and Y is a channel former (gramicidin A)|X is a channel former and Y is a mobile carrier|Both are mobile carriers but Y is a protonophore|A
+9|In a normal viable cell, phosphatidylserine (PS) is found mainly:|On the inner leaflet, maintained by ATP-dependent flippases|On the outer leaflet, held there by glycolipids|Equally distributed because lipids flip-flop within seconds|A
+10|A pacemaker sets its pulse width near the heart's chronaxie (about 0.4 ms) because:|It maximises the charge delivered to the heart, so that capture is certain even when the threshold rises|It minimises stimulation energy per beat while keeping a safety margin of 2 to 3 times|It makes the pulse as long as possible|B
+11|Why does a pulse much shorter than the chronaxie require disproportionately high current?|The membrane is a capacitor that must be charged to threshold before the pulse ends|Short pulses cannot open voltage-gated channels at all|The Na⁺ pump removes charge during short pulses|A
+12|Which statement about muscle fatigue is correct?|It is multifactorial: inorganic phosphate lowers Ca²⁺ sensitivity, H⁺ and glycogen depletion contribute, K⁺ accumulation reduces excitability, and central drive may fall|It is caused only by loss of nerve conduction at the neuromuscular junction, with the muscle fibre itself unaffected|It is caused solely by lactic acid accumulation|A
+13|Which pairing of pump and type is correct?|SGLT: primary; Ca²⁺ pump: secondary|Na⁺/K⁺ pump and the gastric H⁺ pump: primary (ATP); NCX and SGLT: secondary (Na⁺ gradient)|The Na⁺/K⁺ pump is primary and the gastric H⁺ pump is secondary, whereas NCX and SGLT are primary pumps driven by ATP|B
+14|Which statement about clinical modulation of the action potential is correct?|Hyperkalaemia lowers the resting floor, widening the distance to threshold|Local anaesthetics prolong the spike by blocking K⁺ channels, which is why they relieve pain by lengthening refractoriness|Antiepileptics and antiarrhythmics stabilise the Na⁺ channel inactivated state, preventing high-frequency firing|C
+15|[Figura: ciclo dei ponti trasversali, transizioni A (1→2), B (2→3), C (3→4), D (4→5), E (5→1)] Which transition in the cycle depends on Ca²⁺ having exposed myosin-binding sites on actin?|E (state 5 to 1): ADP release|C (state 3 to 4): weak binding of the cocked head|B (state 2 to 3): hydrolysis|B
+16|An unmyelinated axon of 1 µm diameter conducts at 1 m/s. If velocity scales with √d, what diameter is needed for 4 m/s?|64 µm|4 µm|16 µm|C
+17|The I-V relation of a Na⁺ current crosses zero at +50 mV (reversal). At which clamp voltage will a net inward Na⁺ current be largest in magnitude among those listed?|−20 mV|+80 mV|+50 mV|A
+18|Sialic acid has pKa 2.6. At pH 2.6 the fraction of carboxyl groups ionised is:|100%|50%|10%|B
+19|[Figura: resistività (Ω·m, log) di 4 barre: A ≈ 0.65, B ≈ 1.5, C ≈ 10, D ≈ 100 000] On the log plot of resistivity, which bar is most likely cerebrospinal fluid?|A (about 0.65 Ω·m)|C (about 10 Ω·m)|D (about 100 000 Ω·m)|A
+20|In a FRAP experiment w = 2 µm and t½ = 8 s. Using D = 0.224 w²/t½, what is D?|0.112 µm²/s|0.056 µm²/s|0.448 µm²/s|A
+21|Why is microshock a hospital hazard with a central venous catheter?|The catheter generates 50 Hz fields along its length, which excite the heart by electromagnetic induction|The current bypasses skin resistance and reaches cardiac tissue directly, so very small leakage can be lethal|Catheters increase skin resistance|B
+22|Using t = x²/(2D) with D = 1 × 10⁻⁹ m²/s for a small solute, how long does diffusion over 200 µm take?|5 s|20 s|200 s|B
+23|A motor unit is best defined as:|A single muscle fibre and its capillary together with the satellite cells that repair it after injury|All the muscle fibres within one muscle together with the nerve that supplies them as a single functional bundle|One alpha motor neuron and all the muscle fibres it innervates|C
+24|Match each channel to its gating stimulus: Piezo1, nicotinic ACh receptor, CNG channel, Nav channel.|Ligand; voltage; mechanical tension; second messenger|Voltage; mechanical tension; ligand; second messenger|Mechanical tension; ligand; intracellular second messenger; voltage|C
+25|According to the Schulze-Hardy rule, a divalent ion such as Ca²⁺ is more effective than Na⁺ at compressing the double layer by approximately:|64-fold (the z⁶ rule)|8-fold|About 2-fold, because the valency of the ion is doubled and the screening effect scales in direct proportion|A
+26|Which process-to-example match is correct?|Isobaric (ΔP = 0): a rigid bomb calorimeter measuring food energy|Isochoric (ΔV = 0): the lung expanding against constant atmospheric pressure|Adiabatic (Q = 0): approximated only briefly during extremely rapid, explosive muscle contraction|C
+27|Why can the heart not undergo tetanus?|Cardiac cells have no calcium stores, so the contraction is not sustained and cannot be summed in time|Its action potential, and therefore refractory period, lasts as long as the mechanical twitch, so it cannot be restimulated until it has relaxed|Cardiac muscle lacks troponin|B
+28|Which myth is corrected by the lecture?|'Double layers are thinner in blood than in water' is false|'Zeta potential is always lower in magnitude than the surface potential' is false|'Any salt screens charge equally' is false: valency matters through the z⁶ rule|C
+29|Interfacial (membrane) polarisation in tissue is described as:|Charge pile-up at tissue boundaries and membranes, operating over microseconds to seconds|Electron clouds shifting around the nuclei in 10⁻¹⁵ s, which is the dominant effect at tissue boundaries|Water molecules rotating in nanoseconds|A
+30|[Figura: recupero FRAP: pre-bleach 100, post-bleach 20, plateau 75] The graph shows a FRAP recovery. What is the mobile fraction?|0.75|0.55|0.69|C
+31|A student states that refractory periods exist because cells 'run out of ions'. The correct response is:|True: K⁺ is depleted outside the cell|True: Na⁺ is depleted after each spike|False: refractoriness arises from Na⁺ channel gating kinetics and high K⁺ conductance|C
+32|Assume 300 kJ of metabolic heat is deposited in 70 kg of body water (c = 4.18 J g⁻¹ K⁻¹) with no heat loss. What is the approximate temperature rise?|10 °C|1.0 °C|0.1 °C|B
+33|Valinomycin shuttles K⁺ across a bilayer with a K⁺:Na⁺ selectivity of about 10 000:1 at about 10⁴ ions per second. What is its mechanism?|A protonophore that carries H⁺ across the membrane and collapses the proton gradient in mitochondria|A helical dimer that forms a water-filled pore across the membrane and conducts ions at a high rate|A mobile carrier that wraps the ion in carbonyl oxygens and diffuses through the fluid membrane|C
+34|During the absolute refractory period:|K⁺ channels are fully closed|Na⁺ channels are inactivated (h ≈ 0) and no stimulus, however large, can evoke a second spike|A stronger stimulus evokes a smaller spike, because only part of the Na⁺ channel population has recovered|B
+35|A bilayer has permeability 1 × 10⁻³ cm/s and an unstirred water layer in series has 1 × 10⁻³ cm/s. What is the total permeability?|5 × 10⁻⁴ cm/s|2 × 10⁻³ cm/s|1 × 10⁻³ cm/s|A
+36|Why can a person not release a live wire above the let-go threshold?|The current welds the fingers to the wire by heating the skin, so that the hand cannot be opened at all|Pain inhibits all motor neurons|Tetanic contraction of the forearm: flexor muscles overpower extensors, so the hand clenches shut|C
+37|Why does a typical neuron rest at about −70 mV rather than at E_K = −95 mV?|K⁺ is not permeant at rest, so the resting potential is set almost entirely by the chloride equilibrium potential|A small resting Na⁺ (and Cl⁻) conductance pulls the potential away from E_K, producing a weighted compromise|The Na⁺/K⁺ pump directly generates about 25 mV of positive charge each cycle, which lifts Vm above E_K|B
+38|A gas-producing reaction expands tissue by 2.0 L against a constant 101.3 kPa. What is the expansion work done by the system?|50.7 J|202.6 J|202 600 J|B
+39|Which fibre type carries proprioception and motor commands with the highest speed?|A-alpha (12 to 20 µm, 70 to 120 m/s)|C (0.4 to 1.2 µm, 0.5 to 2 m/s)|A-delta (2 to 5 µm, 12 to 30 m/s)|A
+40|Which calcium-handling description is correct?|All three depend equally on mechanical coupling|Skeletal: mechanical DHPR-RyR1 release from SR only; cardiac: Ca²⁺-induced Ca²⁺ release; smooth: mixture of external entry and IP₃-mediated release|Skeletal: CICR; cardiac: mechanical coupling; smooth: SR only|B
+41|Which structural fact about cholesterol in animal membranes is stated in the lecture?|It can comprise up to about 25% of the lipids and wedges between phospholipids|It spans the bilayer as a transmembrane protein, comprising up to about 25% of the lipids of the membrane|It is found only in the outer leaflet, where it is covalently attached to sugars as a glycolipid in all cells|A
+42|Which operating range is correct?|All three muscle types shorten by exactly 30% to 50%, since the filament overlap limits them equally|Cardiac muscle works on the descending limb; skeletal muscle shortens up to 70%|Cardiac muscle works on the ascending limb of its length-tension curve (Frank-Starling law); smooth muscle can shorten up to about 70%|C
+43|Why is a dry or peeling electrode dangerous in DC therapy?|Current is reduced to a trickle and no effect occurs, since the dry area has a very high resistance to the flow|Current funnels through the remaining contact area, creating a high current density hot spot|The voltage rises across the whole pad, so that the heating of the skin is uniform and the risk of burns is low|B
+44|Which statement about spontaneous flip-flop is correct?|It is catalysed by cholesterol and takes microseconds for phospholipids|It occurs about as fast as lateral exchange, about 10 million times per second|It is extremely slow because a charged head group must traverse the oily core, so asymmetry is stable|C
+45|For a 100 m sprint (about 10 s), which energy source is the main rapid backup after the initial ATP is used?|Oxidative phosphorylation|Phosphocreatine|Glycolysis from glycogen over 60 seconds|B
+46|At the instant a voltage step is applied, the first brief large current is:|Capacitive charging of the membrane, with no ions crossing channels|Na⁺ flowing through open channels|K⁺ flowing through delayed rectifiers|A
+47|Which statement about blood conductivity for DC is correct?|A higher haematocrit lowers the resistance because red cells are good conductors that carry current across the vessel|Red cells behave as insulating obstacles, so a higher haematocrit narrows the conductive plasma streams and increases resistance|Haematocrit has no effect on DC resistance, since the current passes through the cells and the plasma alike|B
+48|When resting potential is plotted against log [K⁺]o, it follows the Nernst line at high [K⁺]o but flattens at low [K⁺]o. Why?|As K⁺ influence wanes, the constant Na⁺ leak becomes proportionally more important, holding the voltage up|The Na⁺/K⁺ pump stops at low [K⁺]o because it requires extracellular K⁺ to turn over, depolarising the cell|The chloride equilibrium potential dominates at low [K⁺]o and holds the membrane potential away from E_K|A
+49|Which ranking of membrane permeability (highest to lowest) follows Overton's rule?|Glucose > O₂ > Na⁺ > urea|Na⁺ > glucose > glycerol > O₂|O₂ and CO₂ > glycerol and urea > glucose > Na⁺, K⁺, Cl⁻|C
+50|A neuron receives a current ramp that rises slowly to well above the normal rheobase but never fires. This is:|The absolute refractory period, in which no stimulus can excite the membrane however slowly or quickly it rises|Accommodation: the threshold runs away because inactivation and K⁺ opening outpace Na⁺ activation|The rheobase of the strength-duration curve, which is the lowest current that excites with a long-lasting pulse|B
+#7
+1|A squid axon is stepped to the Na⁺ equilibrium potential. What does the current trace show?|A larger early inward current than at 0 mV, because the Na⁺ driving force is greatest at E_Na|No early inward current (net Na⁺ driving force is zero) but the late outward K⁺ current remains|Only the capacitive current, since both the inward and outward ionic currents are abolished at E_Na|B
+2|Which lipid is exceptional in flipping across the bilayer within minutes without enzyme help?|Cholesterol, because its polar group is a small hydroxyl|Glycolipid, because sugar groups are hydrophobic|Phosphatidylcholine, because its head group is zwitterionic|A
+3|[Figura: ciclo dei ponti trasversali, transizioni A (1→2: legame ATP/distacco), B (2→3), C (3→4), D (4→5), E (5→1)] Which transition fails in rigor mortis, and why?|A (state 1 to 2): ATP is unavailable to bind and detach the myosin head from actin|D (state 4 to 5): inorganic phosphate cannot be released, so that the power stroke is blocked and the head stays bound|C (state 3 to 4): Ca²⁺ cannot expose the actin sites, so the heads cannot bind and the muscle stays relaxed|A
+4|Why does alkalinising the urine speed clearance of an aspirin overdose?|It raises tubular hydrostatic pressure and increases GFR, so more aspirin is filtered at the glomerulus|It converts aspirin into its uncharged form, which crosses the tubular membrane and is excreted faster in the urine|It ionises the weak acid in the tubular fluid, trapping charged A⁻ so it cannot be reabsorbed|C
+5|[Figura: diffusione passiva: assone A λ = 0.5 mm, assone B λ = 2 mm (37% a λ)] From the graph, how do the length constants compare, and what could explain it?|λB is four times λA; B might be wider or more heavily myelinated|They are equal because both fall to 37%|λA is four times λB, so that A might be wider or more heavily myelinated than B and so transmits further|A
+6|Using GHK at 37 °C (61.5 log) with PK : PNa : PCl = 1 : 0.04 : 0.45, [K⁺] 4/140, [Na⁺] 145/12 and [Cl⁻] 110/10 mM (out/in), what is the resting potential?|−95 mV|−20 mV|−69 mV|C
+7|Which three dials define a clinical electrical pulse prescription?|Charge, capacitance and phase|Amplitude, pulse width and frequency|Voltage, resistance and impedance|B
+8|A neuron is exposed to tetrodotoxin (pufferfish). What best describes the result?|The resting potential collapses to 0 mV immediately|Action potentials are abolished because Na⁺ channels are plugged; the resting potential changes little|Spikes persist but with a longer repolarisation|B
+9|A muscle fibre has 400 myosin heads acting on one thin filament region with a duty ratio of 0.1. About how many heads are attached at any instant?|40|4|400|A
+10|[Figura: velocità relativa di danno (43 °C = 1) vs temperatura, scala log; raddoppia ogni °C] On the damage-rate curve shown, what is the relative damage rate at 46 °C compared with 43 °C?|46 times|3 times|8 times|C
+11|A 10 V DC source is applied to tissue and a polarisation CEMF of 6 V builds up. The tissue resistance is constant. By what fraction does the current fall from its initial value to the steady value?|From 100% to 90%|From 100% to 6%|From 100% to 40%|C
+12|[Figura: spostamento quadratico medio vs tempo; curva A raggiunge 16 µm² a 4 s (pendenza ripida); curva B quasi piatta] The plot shows mean squared displacement against time for two membrane species. Curve A reaches 16 µm² at 4 s. Which conclusion is correct?|A has D = 0.25 µm²/s and B is faster than A|A has D = 1 µm²/s (a typical lipid) and B, with a much shallower slope, has D of about 0.01 µm²/s (a typical protein)|A has D = 4 µm²/s and curve B is a lipid undergoing flip-flop|B
+13|Which ordering of action potential durations (shortest to longest) is correct?|Ventricular myocyte (about 200 to 300 ms) < skeletal muscle (2 to 5 ms) < mammalian nerve (about 0.5 ms), by increasing size|Mammalian nerve (about 0.5 ms) < skeletal muscle (2 to 5 ms) < ventricular myocyte (about 200 to 300 ms)|Skeletal muscle < mammalian nerve < ventricular myocyte|B
+14|Which is NOT a benefit of refractoriness listed in the lecture?|It increases the amplitude of the action potential|It limits the maximum firing rate|It forces unidirectional propagation, since the tissue behind the impulse is absolutely refractory and cannot be re-excited|A
+15|[Figura: traccia di clamp −65→0 mV: picco capacitivo iniziale, corrente entrante rapida (picco ≈ 0.5 ms) che decade, poi corrente uscente sostenuta] In the clamp trace shown, which feature represents Na⁺ current?|The initial capacitive spike|The sustained late outward current that persists for as long as the voltage is held at the new level|The fast transient inward current peaking within about 0.5 ms that decays although the voltage is still clamped|C
+16|Rank the polarisation types from fastest to slowest.|Orientational (dipole), electronic, interfacial (membrane), atomic, which orders them by the size of the moving object|Interfacial (membrane), orientational (dipole), atomic, electronic, because large structures respond first to a field|Electronic, atomic, orientational (dipole), interfacial (membrane)|C
+17|An iontophoresis dose of 40 mA·min with a transport number of 5% moves about how much charge via the drug ions? (1 mA·min = 0.06 C)|0.12 C|2.4 C|0.012 C|A
+18|At constant pressure the radius of a hollow organ doubles. By Laplace's law (T = P × r) the wall tension:|Doubles|Quadruples|Halves|A
+19|A 15 µm myelinated mammalian fibre conducts at about 90 m/s while the 500 µm squid giant axon conducts at 21 m/s. What does this show?|Myelinated fibres must be as large as squid axons for equal speeds|Squid axons are faster because of their larger diameter, and myelin therefore has no effect on conduction velocity|Myelin changes the scaling to linear (v ∝ d), giving more than 4 times the speed in a fibre 33 times thinner|C
+20|The depolarising afterpotential (5 to 15 ms in nerve) arises because:|K⁺ accumulates in the narrow periaxonal space, reducing the K⁺ gradient and shifting E_K positive|Na⁺ channels reopen after the spike|Cl⁻ leaves the cell|A
+21|The action potential of a muscle fibre (2 to 5 ms) finishes long before peak tension (10 to 100 ms). What is the functional consequence?|Tension is generated before the electrical event, so that the twitch is over before the action potential ends|The muscle cannot be restimulated until fully relaxed|A second stimulus can arrive while the muscle is still active, so twitches can summate|C
+22|Which cell has a resting potential near −60 mV and an AP mainly carried by Ca²⁺ with a long duration?|SA node cell|Mammalian nerve|Skeletal muscle fibre|A
+23|Solute P and solute Q have the same diffusion coefficient in the bilayer and the membrane is the same thickness, but the partition coefficient of P is 100 times that of Q. Using P = DmK/d, what is the ratio of their permeabilities?|P is 10 times more permeable than Q|P is 100 times more permeable than Q|They are equally permeable because Dm is equal|B
+24|The whole-nerve compound action potential grows smoothly as stimulus strength increases. Why is this not a violation of the all-or-none law?|Individual fibres fire graded spikes whose size grows with stimulus strength, so the whole-nerve potential grows|It is the analog sum of many all-or-none fibre spikes recruited at different thresholds|Large fibres have high thresholds and fire first, so that weak stimuli recruit only the large fibres of the nerve|B
+25|Shaker K⁺ channels have a gating charge z of about 12 to 14. What does a larger gating charge produce?|A shallower voltage dependence and graded opening|A higher unitary conductance, so that each opening carries more current at the same driving force|A steeper, more switch-like voltage dependence of activation (Boltzmann curve)|C
+26|Which observation best illustrates that the membrane acts as a smart, selective boundary rather than a passive wall?|All small molecules cross at the same rate irrespective of polarity|Gases cross freely whereas ions cross only if a specific protein channel opens|Large charged molecules cross fastest because of electrostatic attraction|B
+27|Why does increasing hydrostatic pressure raise the melting temperature of a bilayer?|Melting increases volume (ΔV > 0), so pressure favours the denser gel phase (dTm/dP = TmΔV/ΔH)|Melting decreases volume, so pressure favours the fluid phase|Pressure increases the entropy change of melting without altering the volume change, which therefore lowers the Tm|A
+28|How does the Debye length of blood plasma (0.15 M) compare with dilute 0.001 M salt?|About 9.6 nm in plasma versus 0.8 nm in dilute solution|About 0.8 nm in plasma versus about 9.6 nm in dilute solution: salt compresses the electric shield|Identical thickness in both cases, because the Debye length is independent of the salt concentration in the medium|B
+29|An EMG trace becomes both taller and denser as a subject lifts a heavier object. What does this indicate?|Muscle fatigue with falling excitability, so that fewer units contribute to each burst of the recording|Only an increase in the firing rate of motor units that were already active, with no new units recruited|Recruitment of additional motor units (taller) and increased firing rate (denser)|C
+30|Which description of the gel to fluid melting transition of a bilayer is correct?|It is exothermic and driven by enthalpy|It is a continuous transition with no latent heat and no volume change|It is endothermic (ΔH > 0) and driven by the entropy gain of chain disorder|C
+31|[Figura: linea dei potenziali con E_K ≈ −95, E_Cl ≈ −64, E_Na ≈ +67 mV; la freccia Vm è a ≈ +45 mV, vicino a E_Na] In the number-line figure, the red arrow shows Vm at the peak of the spike. What does this indicate?|Potassium conductance has become dominant, so that Vm is pulled toward E_K at the peak of the spike|Sodium conductance has become dominant, pulling Vm toward E_Na|The pump is hyperpolarising the cell at this instant and holding it near the potassium equilibrium potential|B
+32|A stable red cell suspension requires a zeta potential more negative than about:|+15 mV, because a positive potential of this size would balance the negative charge of the cell surface|−1 mV|−15 mV, otherwise van der Waals attraction wins and cells aggregate|C
+33|Why do metabolic tables report enthalpy (ΔH) rather than internal energy (ΔU)?|Tissues operate at constant pressure, so the heat exchanged equals ΔH, which is what calorimetry measures|Tissues operate at constant volume, so the heat exchanged equals ΔH|Internal energy is a path function and therefore cannot be tabulated for any biological reaction at all|A
+34|If the electric field in tissue doubles, what happens to SAR (σ and ρ constant)?|Stays the same|Quadruples|Doubles|B
+35|Why do local anaesthetics block small pain fibres before large motor fibres?|Small fibres have shorter nodal spacing and shorter λ, so a small injected zone covers enough nodes to halt conduction|Small fibres are myelinated more heavily|Large fibres have no Na⁺ channels at their nodes, so that they can never be blocked by local anaesthetic|A
+36|[Figura: elettroforesi sieroproteica: picco R stretto e alto nella regione lenta (gamma), vicino al punto di applicazione] The sharp narrow spike R in the slow (gamma) region suggests:|Normal albumin|A monoclonal band, as seen in multiple myeloma|Acute inflammation with a broad polyclonal rise|B
+37|Which description of excitation-contraction coupling in skeletal muscle is correct?|IP₃ opens RyR1|DHPR (Cav1.1) senses voltage and is mechanically linked to RyR1, pulling the SR gate open|Ca²⁺ entering through DHPR triggers further release through RyR1 (CICR)|B
+38|Which is the best explanation of why ions cannot readily cross a pure lipid bilayer?|A charged ion moving into the low-dielectric hydrocarbon core faces a huge electrostatic energy barrier|The bilayer carries a strong net positive charge that repels all cations and also attracts anions into the core|Ions are too large to fit between the polar head groups, so they are excluded by simple size sieving of the surface|A
+39|A neonate has diabetes because the pancreatic KATP channel (KCNJ11) is locked open. What is the mechanism?|Open KATP depolarises the β-cell and triggers excess insulin|Loss of KATP prevents Ca²⁺ entry because the pump fails|Open KATP keeps the β-cell hyperpolarised, so insulin release is halted|C
+40|Why can a one-cell-thick capillary withstand blood pressure?|It has a very high pressure inside, which presses the endothelial cell against the basement membrane for support|Its wall is rich in smooth muscle, which contracts strongly to withstand the pressure of the blood in the lumen|Its tiny radius gives a very small wall tension (T = P × r)|C
+41|Spontaneous bilayer assembly is thermodynamically driven mainly by:|Covalent cross-linking of adjacent tails|An increase in entropy of the released water molecules|A decrease in entropy of the lipid tails|B
+42|The transport number of an iontophoresis drug is about 5%. What does this mean?|About 5% of the current is carried by the drug ions; native Na⁺ and Cl⁻ carry the other 95%|Only 5% of the drug is ionised in the pad, and so the rest of the drug is left behind on the skin surface|The drug penetrates about 5% of the depth of the skin, so that it reaches only the superficial layer of the epidermis|A
+43|Why do local anaesthetics block fast-firing nerves more strongly than quiescent nerves?|They bind the closed channel from outside and accumulate over time|They reach their intracellular binding site only when channels are open or inactivated, so more firing means more block|They selectively inhibit the Na⁺/K⁺ pump in active fibres, so that firing nerves lose their gradients faster|B
+44|In a FRAP experiment the pre-bleach, post-bleach and plateau fluorescence values are 200, 40 and 120. What fraction of the protein is mobile?|0.60|0.40|0.50|C
+45|Which statement about calorimetry is correct?|Indirect calorimetry infers heat production from O₂ consumed and CO₂ produced and is the modern clinical standard|Direct calorimetry is preferred in acute care because it responds instantly to changes in metabolism|Indirect calorimetry measures the heat output of a subject sitting in an insulated chamber|A
+46|Small constant background (leak) currents are removed in the analysis of voltage-clamp data because:|They are larger than the Na⁺ current|They obscure the pure time-dependent channel behaviour|They represent pump currents that cancel|B
+47|[Figura: volume cellulare relativo vs osmolarità esterna; A (300 mOsm/L) ≈ 1.0, B (150) ≈ 1.7, sopra il volume emolitico critico 1.5–1.6, C (500) ≈ 0.72] The relative cell volume graph shows three conditions marked A (300 mOsm/L), B (150 mOsm/L) and C (500 mOsm/L). Which statement is correct?|C lyses because high osmolarity overstretches the membrane|Only B exceeds the critical haemolytic volume and lyses; C shrinks|A and B both lyse because both are near the critical range|B
+48|After one complete cardiac cycle the heart returns to its starting state. Which quantity must be exactly zero for the cycle?|The net change in internal energy of the heart, because it is a state function|The net work done by the heart on the blood, because the heart returns to its original volume|The net heat exchanged with the surroundings, because heat is a state function|A
+49|Which contraction type generates the highest forces and causes the most microscopic damage?|Concentric (shortening) contraction|Isometric contraction at zero load|Eccentric (lengthening) contraction|C
+50|Under the anode (+) during prolonged DC, which statement is correct?|Water yields H⁺ and O₂, producing an acidic environment and coagulative acid burns|No reaction occurs, because tissue contains too little water at the surface of the electrode to be electrolysed|Water yields OH⁻, producing an alkaline environment|A
+#8
+1|How does an action potential differ from a passive local response?|Passive responses are all-or-none whereas action potentials are graded|Both decay exponentially with distance|The action potential is self-regenerating with fixed amplitude, whereas passive responses are graded and decay with distance|C
+2|What is the purpose of the long wire (space clamp) in the classical squid experiment?|To record from many axons simultaneously, so that the current from each can be averaged along the wire|To ensure a uniform membrane voltage along the whole length of the axon|To heat the axon uniformly|B
+3|Cholesterol is called a physical thermostat because it:|Restrains lipid tails when hot and disrupts tight packing when cold, buffering fluidity|Fluidises the membrane at all temperatures by acting as a detergent|Stiffens the membrane at all temperatures by increasing chain length|A
+4|[Figura: profilo del potenziale vs distanza: punto 1 superficie, 2 piano di Stern, 3 piano di scorrimento, 4 dove il potenziale diffuso è sceso a 1/e] In the profile shown, point 4 is where the diffuse-layer potential has fallen to 1/e (37%) of its Stern-plane value. This distance defines:|The isoelectric point|The zeta potential|The Debye length|C
+5|In MRI, which hazard is linked to which component?|Static magnet: projectile hazard; switched gradients: peripheral nerve stimulation; RF pulses: SAR heating|Gradients: projectile hazard; static magnet: nerve stimulation|Static magnet: SAR heating; switched gradients: projectile hazard; RF pulses: peripheral nerve stimulation|A
+6|[Figura: circuito equivalente: K⁺ g = 10 nS, E = −95 mV; Na⁺ g = 1 nS, E = +67 mV] In the equivalent circuit shown, what is the resting potential from the chord-conductance equation?|−95 mV|−14 mV|−80 mV|C
+7|Which pair of muscles has the correct fusion-frequency relationship?|Soleus (slow) about 20 to 30 Hz; extraocular (fast) above 350 Hz|Soleus above 350 Hz; extraocular about 20 to 30 Hz|Both about 100 Hz|A
+8|A student claims 'ATP is required for the myosin head to attach to actin'. The correct statement is:|ATP is needed only for Ca²⁺ release|The statement is correct|ATP causes detachment and cocking of the head; attachment occurs spontaneously when binding sites are exposed|C
+9|[Figura: studio di conduzione motoria, polso–gomito 240 mm; inizio risposta: polso 3.2 ms, gomito 7 ms] In the nerve conduction study shown, what is the conduction velocity between wrist and elbow?|About 63 m/s|About 36 m/s|About 120 m/s|A
+10|Aspirin (pKa 3.5) is in the stomach (pH 2.0) and plasma (pH 7.4). Assuming the uncharged form equilibrates across the barrier, approximately how many times more total drug is in plasma than in stomach fluid?|1.03|About 7 700|About 77|B
+11|What does extrapolating the steep solid region of a Langmuir isotherm to zero pressure give?|The limiting cross-sectional area of a single hydrocarbon chain|The melting temperature of the monolayer, which is read as the pressure at which the isotherm becomes flat|The total number of molecules spread at the air-water interface of the trough, from the intercept of the line|A
+12|Force in small muscles such as the finger is regulated mainly by ___, whereas force in large muscles such as the thigh is regulated mainly by ___.|recruitment; recruitment only|rate coding; recruitment|recruitment; rate coding|B
+13|Replacing all extracellular Na⁺ with choline would:|Prolong the action potential, because K⁺ would dominate|Leave the action potential unchanged, because the pump supplies Na⁺|Abolish the action potential, because the upstroke depends on Na⁺ influx|C
+14|Which factor accelerates recovery of Na⁺ channels from inactivation?|Sustained depolarisation of the membrane, which keeps the inactivation gates open and speeds recovery|Cooling|Hyperpolarisation of the membrane|C
+15|A DC therapy uses 15 mA. What is the minimum pad area to keep current density below 0.5 mA/cm²?|300 cm²|30 cm²|7.5 cm²|B
+16|Which agent inhibits SERCA and so prevents relaxation?|Dantrolene|Botulinum toxin|Thapsigargin|C
+17|Why do two-tailed phospholipids spontaneously form planar bilayers whereas single-tailed detergents form micelles?|The two-tailed lipid is roughly cylindrical and cannot pack into a small sphere without gaps, whereas single-tailed lipids are cone shaped|Two-tailed lipids carry charged tails that repel each other, which flattens the assembly into a planar sheet|Single-tailed lipids are hydrophilic overall and dissolve instead of aggregating|A
+18|A toxin equalises PNa and PK (1 : 1). Ignoring chloride, with [K⁺] 4/140 and [Na⁺] 145/12 mM, what is the approximate new resting potential?|+67 mV|About 0 mV|−95 mV|B
+19|How does a nerve encode a stronger stimulus?|By a longer spike duration at the same frequency, with the amplitude held at its all-or-none value|By a larger spike amplitude at the same firing frequency, as the response grows with the strength of the stimulus|By a higher firing frequency, with spike amplitude and shape unchanged|C
+20|Lymphocyte capping differs from passive Frye-Edidin intermixing because capping:|Is an active, cytoskeleton-driven process that requires ATP|Requires no energy and relies on thermal motion only|Is blocked by cholesterol flip-flop|A
+21|Why is constant DC blocked by a cell membrane whereas high-frequency AC can pass?|The bilayer is a perfect insulator at all frequencies, and so blocks both DC and AC to the same degree|The bilayer acts as a capacitor (about 1 µF/cm²), which blocks steady current but passes rapidly alternating current|The bilayer is a pure resistor|B
+22|All real biological processes are intrinsically irreversible. What is the main consequence for analysis?|They can always be reversed exactly by an infinitesimal change in conditions, so no energy is dissipated|The First Law fails for them and must be replaced by the Second Law, which alone governs energy balance|They occur with finite driving forces and dissipate energy, so Second Law analysis is essential|C
+23|A nerve has rheobase 4 mA. What current must be used to find its chronaxie?|16 mA|8 mA|4 mA|B
+24|In electrophoresis, if the viscosity of the medium doubles at constant zeta potential and field strength, the electrophoretic mobility will:|Halve, because mobility reflects the balance between electrical pull (∝ ζ) and viscous drag (∝ η)|Remain unchanged, because mobility depends only on ζ and the field strength and not on the viscosity of the medium|Double, because a more viscous medium holds the cell more firmly in the field and so increases its drift speed|A
+25|Treppe (the staircase effect) is best explained by:|Recruitment of additional motor units with each successive stimulus, so that more fibres are activated in time|Warming of the muscle and residual Ca²⁺ with more efficient enzymes, even with full relaxation between twitches|Failure of relaxation due to ATP depletion, so that tension builds from one twitch to the next as the muscle tires|B
+26|DPPE melts at 63 °C whereas DPPC melts at 41 °C. Which explanation does the lecture give?|PE has a longer acyl chain|PE has a smaller head group and forms hydrogen bonds, locking lipids together|PE carries two cis double bonds in the tails, which raises the melting temperature by tighter chain packing|B
+27|In a voltage clamp, what does the injected feedback current represent?|The mirror image of the net ionic current, so measuring it measures the ion flow|The capacitive current only, because the clamp amplifier must charge the membrane to the command voltage|The Na⁺/K⁺ pump current, since the feedback circuit compensates for the ions moved by the pump during the step|A
+28|[Figura: VO₂ e VCO₂ (L/min): paziente X 0.30/0.21 (RQ 0.70); Y 0.25/0.25 (RQ 1.0); Z 0.30/0.285 (RQ 0.95)] The bar chart shows gas exchange for three resting patients. Which patient is oxidising predominantly fat?|Patient Z|Patient X|Patient Y|B
+29|In the Nernst-Planck equation, the net flux becomes zero (J = 0) when:|The permeability coefficient is infinite, so that the ion crosses the membrane freely under any gradient|The concentration gradient is zero, whatever the voltage, because diffusion is then the only force on the ion|The chemical and electrical drift forces balance, reducing the equation to the Nernst equation|C
+30|Myotonia congenita ('fainting goat') results from faulty muscle chloride channels. What is the biophysical consequence?|Na⁺ channels fail to inactivate because of high Cl⁻|Excess Cl⁻ conductance hyperpolarises muscle, causing flaccid paralysis|Loss of Cl⁻ stabilisation makes muscle hyperexcitable, causing stiffness|C
+31|Which statement distinguishes channels from active transporters?|Ion channels consume one ATP per ion transported|Ion channels are purely passive, consuming no ATP during transport|Ion channels move ions only against their gradient|B
+32|A myelinated nerve conducts at 60 m/s. Cooling lowers velocity by a factor of 1.5 (the lecture's value for a 7 °C drop). What is the new velocity?|90 m/s|10 m/s|40 m/s|C
+33|The calorimetric enthalpy is 36 kJ/mol and the van't Hoff enthalpy from peak width is 7 200 kJ/mol. How many lipids melt as one cooperative unit?|200|20|2 000|A
+34|Skeletal muscle reacts and cycles up to about 30 times faster than smooth muscle mainly because of:|Greater ATP stores|Deep internal SR plumbing and the troponin switch versus slow enzyme (MLCK) pathways and external Ca²⁺|Larger cell diameter, since wider cells allow calcium to reach the filaments more rapidly than in smooth muscle|B
+35|The energy of a 2.45 GHz microwave photon is about 0.00001 eV, whereas thermal energy at body temperature is about 0.027 eV. What follows?|The photon has about 2 700 times less energy than thermal noise, so it cannot break chemical bonds and only heats|Microwaves ionise DNA by single photons|The photon has 2 700 times more energy than thermal noise|A
+36|[Figura: clamp −65→0 mV; la corrente entrante rapida resta ma la corrente uscente lenta non si sviluppa] This trace was recorded after a drug was added: the fast inward current remains but the slow outward current never develops. What was added?|Lidocaine applied to resting channels, which blocks K⁺ channels in their closed state and so removes the outward current|Tetraethylammonium (TEA)|Tetrodotoxin|B
+37|During the relative refractory period a second spike can occur if:|Any normal stimulus is applied, because the Na⁺ channels have recovered completely and the threshold is back to rest|The membrane is depolarised slowly|A stronger-than-normal stimulus is applied; the spike is smaller and slower|C
+38|Two interferential carrier currents at 3 950 Hz and 4 000 Hz cross in the tissue. What is the beat frequency?|50 Hz|25 Hz|7 950 Hz|A
+39|[Figura: curva forza-pCa: A = 0.3 µM (≈ 1.5%), B = 1 µM (50%), C ≈ 3 µM (≈ 98%)] Using the plot shown, what happens to force when free Ca²⁺ rises three-fold from point A (0.3 µM) to point B (1 µM)?|It rises from 33% to 100% of maximum, so that the force rises in proportion to the calcium concentration|It rises proportionally, three-fold from 15% to 45%, because the force-pCa relation is linear over this range|It rises from about 1.5% to 50% of maximum, showing steep cooperativity|C
+40|At the cathode (−) in DC electrolysis of tissue, the main product and clinical risk are:|H⁺, an acidic environment causing coagulative necrosis|Oxygen gas only, with no chemical injury|OH⁻, an alkaline environment causing liquefactive necrosis if unbuffered|C
+41|Measured protein diffusion in cells is 10 to 1000 times slower than predicted from lipid physics. Which factor is NOT one of the constraints named in the lecture?|Hydrogen bonding of proteins to the water-filled glycocalyx at the inner leaflet|Actin-based picket-fence compartments|Tethering to the extracellular matrix or intracellular networks|A
+42|Why do electrically stimulated muscles fatigue quickly, and how is it managed?|Stimulation recruits small slow fibres first, as in voluntary movement, so that fatigue is minimal and no rest is needed|Stimulation recruits the largest, fast-fatiguing fibres first (reverse of voluntary order); duty cycles such as 10 s ON and 50 s OFF allow recovery|Stimulation fatigues the nerve only; muscles are immune|B
+43|In inflammation the erythrocyte sedimentation rate rises because:|Large plasma proteins such as fibrinogen adsorb to cells, collapsing zeta potential and causing rouleaux formation|Plasma viscosity falls sharply|Red cells become more negatively charged and so repel each other more strongly, which makes them settle faster|A
+44|A fluorescent Annexin V assay labels a population of cells strongly. What does this indicate?|Phosphatidylserine has been exposed on the cell surface, consistent with apoptosis|Glycolipid GM1 density on the outer leaflet has increased|The cells contain high numbers of lipid rafts and are metabolically healthy|A
+45|[Figura: registrazione di singolo canale a −60 mV, apertura = −2 pA] In the single-channel record shown, what is the single-channel conductance if the reversal potential is 0 mV?|About 3 pS, because i = −2 pA at −60 mV|About 120 pS, because i = −2 pA at −60 mV|About 33 pS, because i = −2 pA at −60 mV|C
+46|What is myelin's 'greatest trick' according to the lecture?|Cutting membrane capacitance about 100-fold so very little charge is needed to bring the next node to threshold|Increasing capacitance to store charge|Generating action potentials within the internode|A
+47|Which pairing of inactivation mechanism is correct?|Both use the S4 paddle returning to resting position|Na⁺ channels: IFM hydrophobic motif; K⁺ channels: tethered N-terminal ball and chain|Na⁺ channels: N-terminal ball and chain; K⁺ channels: IFM motif|B
+48|An arteriole narrows by 10% in radius. By Poiseuille's law (R ∝ 1/r⁴) resistance rises by about:|52%|100%|10%|A
+49|A student claims 'all protein movement in membranes requires ATP'. Which correction is right?|ATP is needed for lateral diffusion but not for capping, and flippases and floppases are passive energy-independent carriers|Lateral diffusion is passive; only flippases, floppases and capping need energy|Lateral diffusion needs ATP but flip-flop does not|B
+50|A resting patient has V̇O₂ = 0.30 L/min and an RQ of 0.80 (caloric equivalent 4.85 kcal per litre of O₂). Estimated daily energy expenditure?|1 455 kcal/day|2 095 kcal/day|2 910 kcal/day|B
+</script>
+<script type="text/plain" id="expl">
+1.1|N = 20 µg / 284,5 g/mol ≈ 4,2×10¹⁶ molecole; 85 cm² = 8,5×10¹⁵ nm² → circa 0,20 nm² per molecola.
+1.2|TENS convenzionale: 50–150 Hz, impulsi brevi, gate control. Tipo agopuntura: 2–4 Hz, burst più larghi con contrazioni visibili, oppioidi endogeni.
+1.3|Più ioni occupano il filtro e si respingono a vicenda (knock-on): la barriera scende e si arriva a 10⁸ ioni/s senza ATP.
+1.4|Frequenza massima = 1 / periodo refrattario assoluto = 1/0,002 s = 500 Hz.
+1.5|Una carica positiva centrale al motivo NPA respinge H⁺ e cationi; l'acqua passa in fila singola.
+1.6|A pH 8,6 tutte le proteine sono negative e migrano verso l'anodo; l'albumina, la più piccola e carica, è la più veloce → P.
+1.7|Scheletrico: triadi con SR esteso; cardiaco: diadi con SR moderato; liscio: caveole con SR scarso.
+1.8|A 0 mV: 0 < E_Na (+50) → Na⁺ entra; 0 > E_K (−95) → K⁺ esce.
+1.9|Al punto isoelettrico la carica netta è nulla → ζ = 0, niente repulsione e quindi aggregazione.
+1.10|Isomerizzazione trans-gauche: ps; rotazione: 1–10 ns; scambio laterale: ~10⁷/s. Il flip-flop invece richiede ore.
+1.11|100 mA / 100 µA = 1000.
+1.12|Il power stroke segue il rilascio di Pi (stato 4→5, D): la testa si inclina e fa scorrere il filamento di 5–10 nm.
+1.13|All'anodo l'anelettrotono iperpolarizza durante il passaggio; alla rottura la rimozione improvvisa scatena l'eccitazione.
+1.14|Oltre 100 kHz la corrente inverte più in fretta della risposta di membrana e dei canali Na⁺: nessuna stimolazione, solo calore.
+1.15|L'AHP (−75/−80 mV) è più vicina a E_K (−95 mV) del riposo (−70 mV).
+1.16|La pompa 3:2 contribuisce direttamente solo −2/−5 mV; il suo compito è mantenere i gradienti nel lungo periodo.
+1.17|20×4 + 10×4 + 10×9 = 80 + 40 + 90 = 210 kcal.
+1.18|Na⁺: attivazione rapida con inattivazione (palla e catena). K⁺ (rettificatore ritardato): attivazione lenta, nessuna inattivazione.
+1.19|Flippasi (P4-ATPasi) e flopasi (ABC) usano ATP; le scramblasi sono attivate da Ca²⁺ e non richiedono energia.
+1.20|La soglia è il punto in cui la corrente Na⁺ entrante supera K⁺ e perdite, innescando il feedback positivo.
+1.21|W = PΔV = 100 kPa × 0,6 L = 60 J; ΔU = Q − W = 250 − 60 = +190 J.
+1.22|ΔG = 36000 − 310×114,6 ≈ +474 J/mol: sotto Tm (314 K) la fusione non è spontanea → fase gel.
+1.23|Le flippasi sono enzimi ATP-dipendenti che mantengono l'asimmetria dei foglietti.
+1.24|Anodo: anelettrotono (↓ eccitabilità, analgesia). Catodo: catelettrotono (↑ eccitabilità). In più calore e iperemia.
+1.25|Il muscolo liscio vascolare dipende dall'ingresso di Ca²⁺ (bloccato dai farmaci); lo scheletrico usa le scorte dell'SR tramite accoppiamento DHPR–RyR1.
+1.26|Ematocrito alto = più cellule isolanti, meno vie di plasma → resistività maggiore (campione 2).
+1.27|Con efficienza 25%, 100 J di lavoro richiedono 400 J metabolici: 300 J diventano calore.
+1.28|Scheletrico: ARP 1–3 ms (fino a 300–500 Hz). Ventricolo: ARP 200–250 ms (~4 Hz).
+1.29|Più canali K⁺ aperti aumentano g_K, quindi Vm si avvicina a E_K.
+1.30|1/CT = 1/0,025 s = 40 Hz; ×2–4 → 80–160 Hz.
+1.31|v ≈ 6 × 10 µm = 60 m/s.
+1.32|Il picco non raggiunge E_Na perché i canali Na⁺ si inattivano e i K⁺ si aprono prima.
+1.33|Rete elettrica a 50 Hz = punto A, in zona di shock (sotto 1 kHz).
+1.34|Spostare uno ione da acqua (ε≈80) al nucleo lipidico (ε≈2) costa un'energia enorme: il bilayer è quasi impermeabile agli ioni.
+1.35|Al potenziale di inversione i canali restano aperti, ma forza chimica ed elettrica si annullano: corrente netta zero.
+1.36|Tempo aperto: 2+1+4+1 = 8 ms su 20 ms → Po = 0,4.
+1.37|In 2D ⟨r²⟩ = 4Dt → t = 25 / (4×0,05) = 125 s.
+1.38|L'acqua segue il proprio gradiente di potenziale chimico (alta → bassa attività dell'acqua), senza ATP.
+1.39|Il muscolo denervato risponde solo a impulsi lunghi (100–300 ms): curva spostata molto a destra.
+1.40|I bordi con code esposte all'acqua sono sfavoriti: chiudendosi in sfera i bordi spariscono.
+1.41|Longitudinalmente la corrente segue citoplasma continuo e liquido extracellulare; trasversalmente attraversa o aggira membrane (resistenza 2–4×).
+1.42|A Tm: ΔG = 0 → ΔH = TmΔS → Tm = ΔH/ΔS.
+1.43|Vm è vicino a E_K: la conduttanza dominante è quella del potassio.
+1.44|La calsequestrina lega ~40 Ca²⁺ per molecola: il Ca²⁺ libero resta basso e si evita il danno osmotico.
+1.45|La potenza (forza × velocità) è massima a circa il 30% della velocità massima di accorciamento.
+1.46|Regione R (soglia < 1,0): periodo supernormale, dovuto al postpotenziale depolarizzante.
+1.47|Demielinizzazione: Rm ↓, Cm ↑ → fattore di sicurezza ↓; il segnale può spegnersi prima del nodo successivo.
+1.48|Le code si aggregano liberando l'acqua dalle gabbie clatrate ordinate: l'entropia dell'acqua aumenta.
+1.49|Con pochi ponti attaccati alla volta l'accorciamento rapido avviene senza attrito interno.
+1.50|β₂-agonisti e nitrati rilassano la muscolatura liscia di vie aeree e vasi.
+2.1|A pressione costante il calore scambiato è l'entalpia: Qp = ΔH = 150 J.
+2.2|La parvalbumina lega il Ca²⁺ citosolico dopo il rilascio e accelera il rilasciamento.
+2.3|Un canale singolo lampeggia a caso; migliaia di canali producono una curva media liscia e prevedibile.
+2.4|10⁸ / 10⁴ = 10 000 volte più veloce.
+2.5|t = r²/4D = 100 / (4×1) = 25 s.
+2.6|La "zona di silenzio" comprende le combinazioni ampiezza/durata sotto la curva, che non eccitano.
+2.7|TTX blocca Na⁺ e TEA blocca K⁺: restano il transiente capacitivo e una piccola corrente di perdita.
+2.8|La conduttanza richiede canali aperti e ioni presenti; la permeabilità è una proprietà intrinseca della membrana.
+2.9|La pelle secca è il tessuto più isolante: la barra con la resistività massima (D).
+2.10|La corrente uscente tardiva e sostenuta è K⁺ attraverso rettificatori ritardati, che non si inattivano.
+2.11|Il ciclo rigenerativo si interrompe per inattivazione dei canali Na⁺ e apertura dei K⁺.
+2.12|Alta potenza e fatica rapida = fibre IIx: contrazione molto veloce, glicolisi anaerobica, grandi motoneuroni.
+2.13|Nel corpo la corrente è trasportata da ioni disciolti in acqua, non da elettroni.
+2.14|Regione S (soglia di nuovo > 1,0): periodo subnormale, legato alla postiperpolarizzazione.
+2.15|Molti anestetici volatili si sciolgono nel bilayer, ne aumentano la fluidità e alterano il gating dei canali.
+2.16|Il muscolo scheletrico libera Ca²⁺ dall'SR con accoppiamento meccanico DHPR–RyR1, non con ingresso di Ca²⁺.
+2.17|Un AP sposta solo ppm–0,03% degli ioni: si muove solo la carica del condensatore di membrana.
+2.18|t = x²/2D = (0,01 m)² / (2×10⁻⁹) = 5×10⁴ s ≈ 13,9 ore.
+2.19|La configurazione whole-cell misura la corrente sommata di tutti i canali della cellula.
+2.20|Principio di Henneman: a bassa richiesta si reclutano prima le unità piccole e resistenti alla fatica.
+2.21|Con depolarizzazione lenta h si chiude e n si apre prima che m inneschi il ciclo rigenerativo (accomodazione).
+2.22|Q = I × t = 20 mA × 200 µs = 4 µC.
+2.23|Le rafts sono microdomini ordinati (10–200 nm) ricchi di colesterolo e sfingolipidi che raggruppano proteine di segnale.
+2.24|La carica negativa deriva dai carbossili ionizzati dell'acido sialico (e da fosfolipidi anionici come PS e PI).
+2.25|La perdita di mielina allunga il refrattario: i treni ad alta frequenza non vengono sostenuti.
+2.26|D = 0,224 w²/t½ = 0,224 × 1² / 2 = 0,112 µm²/s.
+2.27|I cationi divalenti fanno da "graffette" tra le teste cariche, stabilizzando il gel: Tm aumenta.
+2.28|0,2 contro 60 ATP/min = 300 volte meno; nel latch le teste defosforilate restano agganciate all'actina.
+2.29|I potenziali elettrotonici permettono la sommazione degli input sinaptici nei dendriti, pur decadendo in pochi mm.
+2.30|Ipertiroidismo: consumo di O₂ a riposo aumentato (più uso mitocondriale).
+2.31|Nel tetano il Ca²⁺ alto e costante occupa la troponina e tende gli elementi elastici in serie: tutta la forza viene trasmessa.
+2.32|R = 1000 Ω·cm² / 20 cm² = 50 Ω.
+2.33|A metà capillare: P idrostatica 25 − P oncotica 25 = 0 mmHg.
+2.34|Per applicare un messaggero alla faccia citoplasmatica serve la configurazione inside-out.
+2.35|La metà della forza massima si ha alla K ≈ 1 µM: punto B.
+2.36|Tm: DOPC (−17 °C) < DMPC (24) < DPPC (41) < DSPC (55).
+2.37|dB/dt = 2 T / 150 µs ≈ 13 300 T/s.
+2.38|e^(−2/0,5) = e⁻⁴ ≈ 2% per A; e⁻¹ ≈ 37% per B.
+2.39|Difetto di TMEM16F (scramblasi): sindrome di Scott.
+2.40|NFP = 55 − 15 − 30 = 10 mmHg; GFR = 12,5 × 10 = 125 mL/min.
+2.41|Striato: rapporto sottile:spesso ≈ 2:1; liscio: 12–15:1 e senza sarcomeri.
+2.42|K⁺ e Cl⁻ hanno mobilità quasi uguali, quindi il potenziale di giunzione è ≈ 0.
+2.43|Con Debye brevissima le forze elettrostatiche tra le cellule agiscono solo a cortissimo raggio.
+2.44|J = 0,5 A / 0,01 cm² = 50 A/cm²; sul pad: 0,5 A / 100 cm² = 5 mA/cm².
+2.45|Il mito "il colesterolo irrigidisce e basta" è falso: impedisce il gel al freddo e frena il disordine al caldo.
+2.46|La reobase è la corrente minima che eccita anche con un impulso molto lungo.
+2.47|D (~35 mA) cade nell'intervallo 20–50 mA: paralisi dei muscoli respiratori.
+2.48|A 4 kHz l'impedenza cutanea è ~80 volte minore; il battimento a bassa frequenza si forma solo dove le correnti si incrociano.
+2.49|All'equilibrio termodinamico i flussi sono nulli e non si compie lavoro: equivale alla morte.
+2.50|Il curaro blocca la trasmissione neuromuscolare somatica; il pacemaker cardiaco è automatico.
+3.1|La soglia di let-go è circa 10–16 mA (punto C).
+3.2|Il globulo rosso ha carica superficiale negativa netta: migra verso l'anodo.
+3.3|Il muscolo liscio è il più lento (C): latenza > 100 ms, durata da 0,5 s a molti secondi.
+3.4|L'inattivazione è una palla e catena che occlude il poro anche se il voltaggio favorisce l'apertura.
+3.5|L'umidità scioglie la barriera cheratinizzata e riduce la resistenza di circa 100 volte.
+3.6|Il lungo refrattario (250 ms) previene tetano e rientri aritmici e lascia tempo al riempimento ventricolare.
+3.7|P = 300 J / 0,005 s = 60 000 W = 60 kW.
+3.8|Il plateau è ≈ 1,5 mA (reobase); a 2× reobase (3 mA) la durata è ≈ 0,4 ms (cronassia).
+3.9|I glicolipidi (es. GM1) stanno solo sul foglietto esterno e fanno da tag di riconoscimento.
+3.10|TTX tappa la bocca esterna dei Nav; TEA blocca il poro dei Kv dall'interno.
+3.11|Acidi grassi liberi: una coda, forma conica, formano micelle.
+3.12|2808 / 180 = 15,6 kJ/g, in linea con 16–17 kJ/g delle etichette (legge di Hess).
+3.13|DOPC (insaturo) ha Tm −17 °C (D); DPPC ha Tm 41 °C (B).
+3.14|Regola CEM43: ogni grado sopra 43 °C raddoppia la velocità del danno.
+3.15|W = −120 J: il sistema compie lavoro; ΔU = 300 − 120 = +180 J.
+3.16|NFP = 45 − 15 − 30 = 0: la filtrazione si arresta.
+3.17|Ritardo = 1,5/1 − 1,5/15 = 1,5 − 0,1 = 1,4 s.
+3.18|Saffman-Delbrück: D dipende logaritmicamente dal raggio; una proteina 10× più grande diffonde solo ~2 volte più lentamente.
+3.19|pH 8,6 è sopra il pI di tutte le proteine sieriche: sono negative e migrano verso l'anodo.
+3.20|Sequenza: AP nel tubulo T (2) → DHPR (1) → RyR1 (3) → Ca²⁺ su troponina C (4) → SERCA (5).
+3.21|λ aumenta con diametro maggiore (Ri minore) e resistenza di membrana maggiore (mielina).
+3.22|ΔV = 1,5 × 1000 V/cm × 10⁻³ cm = 1,5 V, sopra la soglia di 0,2–1 V.
+3.23|Il tetano fuso si ha alla frequenza più alta: 60 Hz (C).
+3.24|ΔΔG‡ = RT ln(36000) ≈ 2,58 × 10,5 ≈ 27 kJ/mol.
+3.25|ΔS = ΔH/Tm = 36000 / 314 = 114,6 J/(mol·K).
+3.26|Ioni con mobilità diverse si separano creando un campo che li fa viaggiare insieme: potenziale di diffusione.
+3.27|Le marce regolano il carico in modo che i muscoli lavorino vicino alla velocità ottimale, dove la potenza è massima.
+3.28|1 ATP sposta 2 Ca²⁺: per 1 mmol/L di Ca²⁺ servono 0,5 mmol/L di ATP.
+3.29|Picket-fence: diffusione rapida dentro i compartimenti, salti rari tra essi; la diffusione a lungo raggio rallenta.
+3.30|È sparita la corrente entrante rapida (Na⁺): TTX o sostituzione del Na⁺ con colina.
+3.31|Sotto la pendenza critica la soglia si adegua a Vm alla stessa velocità: lo spike è impossibile.
+3.32|All'estremità venulare NFP = 15 − 15 = 0: nessun riassorbimento, il liquido si accumula (edema).
+3.33|Un calorimetrico sigillato scambia solo energia: sistema chiuso.
+3.34|Iperkaliemia: depolarizzazione lenta e sostenuta inattiva i Na⁺, come una rampa lenta, senza spike.
+3.35|Il picco della corrente K⁺ ritardata (alcuni ms) è l'ultimo evento.
+3.36|Gli AP si rigenerano ai nodi (1000–2000 canali Na⁺/µm²); l'internodo ad alta R e bassa C fa correre la corrente.
+3.37|Asma e travaglio: liscio. Aritmia e scompenso: cardiaco. Ipertermia maligna e miastenia: scheletrico.
+3.38|+2 CH₂ aggiunge contatti di van der Waals: Tm aumenta di 10–17 °C.
+3.39|Trans-diffusione: P = DmK/d; osmosi: van 't Hoff; filtrazione: forze di Starling.
+3.40|La depolarizzazione sostenuta inattiva i Na⁺: il muscolo diventa ineccitabile e aritmico.
+3.41|DC sicura: pad bagnati e tamponati, area ampia, densità di corrente < 0,5 mA/cm².
+3.42|Il DNP è un protonoforo: collassa la forza protonmotrice e l'energia si dissipa come calore.
+3.43|W è monofasico: scorre una DC netta e l'elettrolisi provoca ustioni chimiche.
+3.44|Iride: ogni cellula ha la propria innervazione → muscolo liscio multiunitario.
+3.45|E_Na scende di circa 58–61 mV rispetto a +67 mV: il nuovo tetto è intorno a +6/+9 mV.
+3.46|Uno stimolo più forte aumenta la probabilità di apertura, non l'ampiezza della corrente di singola apertura.
+3.47|Ouabaina: lieve depolarizzazione immediata (perdita della corrente elettrogenica), poi run-down lento dei gradienti in ore.
+3.48|5 µM / 50 nM = 100 volte.
+3.49|Il condensatore accumula energia e la scarica in ~5 ms: shock sincronizzato che depolarizza tutte le cellule.
+3.50|Con poco Ca²⁺ si riduce lo schermo delle cariche fisse: i canali si aprono con depolarizzazioni minori → tetania.
+4.1|Media pesata: (10×−95 + 1×67 + 5×−64)/16 = −1203/16 ≈ −75 mV.
+4.2|Il mito è che la pompa generi l'upstroke: lo fanno i canali Na⁺; la pompa ripristina i gradienti lentamente.
+4.3|Il rilascio di Ca²⁺ è passivo ed esplosivo; il recupero richiede SERCA con ATP contro gradiente.
+4.4|Il tempo di diffusione cresce col quadrato della distanza: oltre ~200 µm da un capillare si va in ipossia.
+4.5|Scheletrico: cellule satelliti; cardiaco: solo ipertrofia e cicatrice; liscio: ipertrofia e iperplasia.
+4.6|Febbre: set-point ipotalamico alzato con produzione attiva di calore; ipotermia: perdita di calore > massima produzione.
+4.7|Q ∝ r⁴: (1/2)⁴ = 1/16.
+4.8|L'ossigeno è piccolo e apolare: attraversa il bilayer con la minima difficoltà.
+4.9|Il Ca²⁺ dalla superficie impiegherebbe ~2,5 s: i tubuli T portano il segnale all'interno.
+4.10|Punto 2: ciclo rigenerativo, l'ingresso di Na⁺ depolarizza e apre altri canali Na⁺.
+4.11|Z ∝ 1/f: 800 Ω × 50 / 4000 = 10 Ω.
+4.12|Un assone amielinico a 90 m/s sarebbe spesso 9 mm (v ∝ √d): la mielina fa risparmiare spazio.
+4.13|Cav: anello EEEE e secondo Ca²⁺ che respinge il primo; Nav: anello DEKA. (K⁺ usa TVGYG.)
+4.14|Y (insaturo) è il più fluido, X (saturo) il più compatto, Z (colesterolo) intermedio.
+4.15|λ è la distanza alla quale un segnale passivo scende al 37%; λ maggiore = segnale che viaggia più lontano.
+4.16|Il mescolamento non era bloccato da inibitori dell'ATP: diffusione passiva → membrana fluida.
+4.17|Fenitoina lega i Na⁺ aperti/inattivati, più numerosi a 200 Hz che a 10 Hz.
+4.18|Oltre il 99% del Ca²⁺ è catturato da troponina C, parvalbumina, ATP e proteine dell'SR.
+4.19|Modello di Stern: strato compatto legato + nuvola diffusa termica.
+4.20|Cl⁻ ha valenza −1: il segno del logaritmo inverte il rapporto delle concentrazioni.
+4.21|Rilasciamento allungato con contrazione normale: malattia di Brody (deficit di SERCA1).
+4.22|DPPC fonde a ~41 °C: stabile a 37 °C, libera il farmaco nelle zone tumorali riscaldate.
+4.23|Accomodazione: inattivazione dei Na⁺ e apertura dei K⁺ tengono il passo della depolarizzazione, quindi la soglia sale.
+4.24|Il transiente capacitivo è carica della membrana, non corrente di canale.
+4.25|A pH basso gli NH₂ diventano NH₃⁺: la superficie diventa meno negativa.
+4.26|Con AQP2 assente l'acqua non viene riassorbita nel dotto collettore: urina diluita e abbondante.
+4.27|La matrice tissutale funge da spugna porosa in cui le molecole grandi si impigliano.
+4.28|La lidocaina lega i Na⁺ aperti o inattivati e "inceppa la porta".
+4.29|Le giunzioni strette sono un recinto solido che limita la mobilità laterale (polarità epiteliale).
+4.30|Modello a mosaico fluido (1972): proteine come tessere in un solvente lipidico liquido bidimensionale.
+4.31|P (+20 mV) è sotto il potenziale di inversione (+50 mV): la forza chimica prevale e la corrente è entrante.
+4.32|La calorimetria evita sovralimentazione (ipercapnia, steatosi) e sottoalimentazione (atrofia dei muscoli respiratori, svezzamento difficile).
+4.33|I controioni dello strato di Stern schermano già in parte la carica prima del piano di scorrimento: |ζ| < |ψ₀|.
+4.34|L'ipertermia fonde i domini ordinati, denatura le proteine e rende la membrana permeabile.
+4.35|AHP: K⁺ residuo, canali K⁺ Ca²⁺-attivati (SK/BK) e iperattività elettrogenica della pompa.
+4.36|Equivalente calorico ≈ 4,85–5,0 kcal per litro di O₂, variabile col substrato (RQ).
+4.37|T = P × r: dilatazione → tensione maggiore → più lavoro e fatica → ancora più dilatazione.
+4.38|47 − 43 = 4 °C: 2⁴ = 16 → 16 × 5 min = 80 min.
+4.39|Anode break: l'inattivazione h è rimossa e i cancelli n sono chiusi: la membrana supera il riposo fino alla soglia.
+4.40|i = g × (V − E) = 20 pS × (−60 mV) = −1,2 pA.
+4.41|È un mito che l'AP perda ampiezza: è rigenerato lungo la fibra; decade solo il segnale passivo.
+4.42|Il Ca²⁺ libero sale ~100× in pochi ms e poi ricade per azione di SERCA e tamponi.
+4.43|<1 kHz: stimolazione; 1–100 kHz: transizione con più calore; >100 kHz: solo riscaldamento.
+4.44|Fibrosi cistica: CFTR (Cl⁻); QT lungo: hERG/KCNQ1 (K⁺); ipertermia maligna: RyR1 (Ca²⁺).
+4.45|500 kHz (C) è in zona di puro riscaldamento: tipico dell'elettrochirurgia.
+4.46|Y è asimmetrico ma bilanciato in carica (10×1 = 5×2): la DC netta è zero.
+4.47|Ionoforesi: cariche uguali si respingono; l'elettrodo dello stesso segno del farmaco lo spinge nella pelle.
+4.48|Lo spostamento verso l'alto della banda CH₂ indica più conformeri gauche e disordine delle catene.
+4.49|Nel muscolo scheletrico l'alta conduttanza al Cl⁻ (ClC-1) stabilizza un riposo profondo.
+4.50|Il liscio non è un muscolo debole: forza per area simile (10–30 N/cm²), lenta ed economica.
+5.1|Picco stretto = molto cooperativo; picco largo = unità cooperativa più piccola (es. aggiunta di colesterolo o proteine).
+5.2|10 µJ × 70/min × 525 600 min ≈ 368 J ≈ 370 J.
+5.3|Gli ossigeni carbonilici sostituiscono l'acqua di idratazione del K⁺; Na⁺ è troppo piccolo per contattarli e deidratarlo costa troppo.
+5.4|L'urea attraversa la membrana (σ = 0) e l'acqua la segue: la soluzione è ipotonica.
+5.5|60 s / 0,25 s = 240 battiti/min.
+5.6|La tossina del colera usa GM1: i patogeni sfruttano l'architettura dei glicolipidi del foglietto esterno.
+5.7|Difetti di ancoraggio al citoscheletro: sferocitosi ereditaria.
+5.8|La fibrillazione ventricolare da macroshock è il punto E (75–100 mA).
+5.9|Sotto il catodo il nervo si depolarizza e il twitch compare soprattutto alla chiusura (make).
+5.10|La zeta è il potenziale al piano di scorrimento (punto 3).
+5.11|Nelle fibre mieliniche l'ingresso di Na⁺ è limitato ai nodi: molto meno Na⁺ da pompare.
+5.12|Il piano di scorrimento separa il fluido trascinato dalla cellula da quello rimasto nel bulk.
+5.13|Occhio e dita: 1 neurone per 3–10 fibre (controllo fine); polpaccio e quadricipite: 1000–2000.
+5.14|Il riscaldamento accorcia la costante di recupero dei Na⁺: il refrattario finisce prima.
+5.15|Crampi/tetania: nervi iperecitabili (poco Ca²⁺/Mg²⁺). Contrattura: Ca²⁺ sostenuto senza AP. Rigor mortis: manca ATP.
+5.16|170 / 2,6 ≈ 65 volte.
+5.17|π = 0,3 mol/L × 8,314 × 310 K ≈ 773 kPa.
+5.18|L'assone può sparare a lungo con la pompa bloccata: gli spike usano gradienti passivi già accumulati.
+5.19|Il sensore del Ca²⁺ sul filamento sottile è la troponina C.
+5.20|Sulfoniluree: ↓ g_K → depolarizzazione → ingresso di Ca²⁺ → secrezione di insulina.
+5.21|Fermo con la borsa: lavoro esterno zero, ma i ponti ciclano, consumano ATP e l'energia diventa calore.
+5.22|DPPC ha Tm alta: forma un film condensato rigido che abbassa la tensione superficiale ed evita il collasso alveolare.
+5.23|Ipertermia maligna: ipersensibilità di RyR1/Cav1.1 con rilascio incontrollato di Ca²⁺; il dantrolene blocca RyR1.
+5.24|ΔU = Q − W = 300 − 120 = +180 J.
+5.25|V/V₀ = 0,3 + 0,7 × 1,5 = 1,35, sotto il volume emolitico critico (1,5–1,6): la cellula si gonfia ma sopravvive.
+5.26|Striato: Ca²⁺ su troponina C. Liscio: Ca²⁺-calmodulina attiva MLCK che fosforila la miosina.
+5.27|L'undershoot dipende dalla chiusura ritardata dei canali K⁺: Vm si avvicina temporaneamente a E_K.
+5.28|D'inverno si sostituiscono catene dritte e sature con catene più corte e piegate (insature) per conservare la fluidità.
+5.29|Il cuore ha latenza ~50 ms e twitch di 200–300 ms: curva B.
+5.30|Con solo K⁺, il riposo (−70 mV) non può essere meno negativo di E_K e l'AP non potrebbe superare 0: l'ipotesi fallisce.
+5.31|Avvicinandosi al pI i carbossili si protonano, |ζ| diminuisce e le cellule aggregano.
+5.32|La penetrazione dipende da frequenza e contenuto d'acqua: le alte frequenze si assorbono per perdite dielettriche nel tessuto acquoso.
+5.33|e^(−0,66/0,22) = e⁻³ ≈ 5%.
+5.34|I = N × Po × i = 2000 × 0,1 × (−2 pA) = −400 pA.
+5.35|Il periodo refrattario assoluto è la regione P (soglia altissima).
+5.36|SAR = σE²/ρ (conducibilità × campo² / densità).
+5.37|Un doppio legame cis crea un kink di ~30° che allarga l'impacchettamento: la fluidità aumenta.
+5.38|Tensione e flusso ionico formano un anello di feedback: i canali cambiano Vm e Vm cambia i canali.
+5.39|La CEMF è una tensione di polarizzazione dovuta alla carica accumulata, come una batteria inserita al contrario.
+5.40|Block uso-dipendente: un nervo che spara spesso è bloccato di più, perché i canali si aprono più spesso.
+5.41|La DC passa preferenzialmente nei fluidi salati a bassa resistività (liquor, plasma).
+5.42|10,5 − 9,8 − 0,2 = +0,5 MJ al giorno immagazzinati.
+5.43|Oltre ~30 mol% di colesterolo: fase liquido-ordinata (Lo), ordinata ma con diffusione quasi fluida.
+5.44|Random walk 2D: recettori ed effettori si incontrano in fretta, favorendo la dimerizzazione.
+5.45|v = 240 mm / (8,2 − 3) ms ≈ 46 m/s, sotto 50 m/s: rallentamento focale (demielinizzazione o intrappolamento).
+5.46|Il cuore è un sincizio funzionale: cellule ramificate collegate da gap junction.
+5.47|GHK con PNa/PK = 20: Vm = 61,5 log(2908/430) ≈ +51 mV.
+5.48|RQ = 0,285/0,3 = 0,95: miscela di substrati orientata ai carboidrati.
+5.49|TTX abolisce l'upstroke; TEA lo lascia ma prolunga la ripolarizzazione.
+5.50|Lidocaina è un catione: pad sotto l'anodo (+), che lo respinge nel tessuto.
+6.1|Il plateau (2) corrisponde alla coesistenza liquido-espanso/liquido-condensato, analoga alla fusione delle catene.
+6.2|Dietro il fronte i canali Na⁺ sono inattivati: la membrana è assolutamente refrattaria.
+6.3|Le membrane reali sono miscele: mostrano transizioni larghe e dipendenti dalla composizione.
+6.4|ΔV ∝ raggio: il batterio da 1 µm raggiunge ~0,15 V, sotto la soglia di poro.
+6.5|Al punto 4 i Na⁺ sono inattivati e l'efflusso di K⁺ ripristina la negatività.
+6.6|Lipide (D = 1): 100/4 = 25 s. Proteina (D = 0,01): 2500 s ≈ 42 minuti.
+6.7|A 12 Hz ogni twitch parte prima che il precedente sia completamente rilasciato: tetano non fuso con sommazione.
+6.8|Il carrier mobile (valinomicina) dipende dalla fluidità e smette sotto Tm (X); il canale (gramicidina A) non dipende (Y).
+6.9|La PS sta sul foglietto interno grazie alle flippasi ATP-dipendenti.
+6.10|Usare la cronassia (~0,4 ms) minimizza l'energia per battito, con margine di sicurezza 2–3×.
+6.11|Per impulsi molto brevi la membrana (un condensatore) non fa in tempo a caricarsi fino alla soglia: serve più corrente.
+6.12|La fatica è multifattoriale: Pi, H⁺, glicogeno, K⁺ accumulato e drive centrale ridotto.
+6.13|Primarie (ATP): Na⁺/K⁺ e H⁺ gastrica. Secondarie (gradiente di Na⁺): NCX e SGLT.
+6.14|Antiepilettici e antiaritmici stabilizzano lo stato inattivato dei Na⁺ e frenano le scariche ad alta frequenza.
+6.15|Il legame della testa "armata" all'actina (3→4, C) richiede i siti scoperti dal Ca²⁺.
+6.16|v ∝ √d: per 4× la velocità serve un diametro 16× maggiore = 16 µm.
+6.17|A −20 mV la forza motrice sul Na⁺ è 70 mV, la più grande tra le opzioni entranti.
+6.18|Quando pH = pKa, metà dei carbossili è ionizzata: 50%.
+6.19|Il liquor ha resistività molto bassa (~0,65 Ω·m): barra A.
+6.20|D = 0,224 × 2² / 8 = 0,112 µm²/s.
+6.21|Il microshock bypassa la resistenza cutanea e arriva direttamente al cuore: bastano correnti di perdita minime.
+6.22|t = x²/2D = (2×10⁻⁴)² / (2×10⁻⁹) = 20 s.
+6.23|Un'unità motoria = un motoneurone alfa + tutte le fibre che innerva.
+6.24|Piezo1: tensione meccanica; nAChR: ligando; CNG: secondo messaggero; Nav: voltaggio.
+6.25|Schulze-Hardy: efficacia ∝ z⁶ → 2⁶ = 64 volte.
+6.26|Adiabatico (Q = 0) si avvicina solo brevemente in contrazioni esplosive molto rapide.
+6.27|Nel cuore AP e refrattario durano quanto il twitch: non si può rieccitare prima del rilasciamento, quindi niente tetano.
+6.28|Il mito "tutti i sali schermano uguale" è falso: la valenza conta (regola z⁶).
+6.29|La polarizzazione interfacciale è accumulo di carica ai confini e alle membrane, su scale da µs a s.
+6.30|Frazione mobile = (75 − 20)/(100 − 20) = 0,69.
+6.31|Il refrattario nasce dalla cinetica dei canali Na⁺ e dall'alta g_K, non dall'esaurimento di ioni.
+6.32|ΔT = 300 000 J / (70 000 g × 4,18 J/g·K) ≈ 1,0 °C.
+6.33|La valinomicina è un carrier mobile che avvolge K⁺ con ossigeni carbonilici e diffonde nella membrana fluida.
+6.34|Nel refrattario assoluto i Na⁺ sono inattivati (h ≈ 0): nessuno stimolo evoca un secondo spike.
+6.35|In serie si sommano le resistenze: 1/P = 1/10⁻³ + 1/10⁻³ → P = 5×10⁻⁴ cm/s.
+6.36|Sopra il let-go la contrazione tetanica dell'avambraccio fa vincere i flessori sugli estensori: la mano si chiude.
+6.37|Una piccola conduttanza a riposo per Na⁺ (e Cl⁻) allontana Vm da E_K: media pesata.
+6.38|W = P ΔV = 101,3 kPa × 2,0 L = 202,6 J.
+6.39|Le fibre A-alfa (12–20 µm) arrivano a 70–120 m/s e portano propriocezione e comandi motori.
+6.40|Scheletrico: accoppiamento meccanico DHPR–RyR1; cardiaco: CICR; liscio: ingresso esterno + rilascio da IP₃.
+6.41|Il colesterolo può arrivare a ~25% dei lipidi e si incunea tra i fosfolipidi.
+6.42|Il cuore lavora sul ramo ascendente (Frank-Starling); il liscio può accorciarsi fino a ~70%.
+6.43|Un elettrodo secco concentra la corrente sul contatto residuo: hot spot e ustioni.
+6.44|Il flip-flop spontaneo è lentissimo perché la testa carica deve attraversare il nucleo oleoso: l'asimmetria è stabile.
+6.45|Nello sprint, dopo l'ATP iniziale, il backup rapido è la fosfocreatina.
+6.46|Il primo grande transiente è la carica capacitiva della membrana, senza ioni nei canali.
+6.47|I globuli rossi sono ostacoli isolanti: più ematocrito = strisce di plasma più strette = resistenza maggiore.
+6.48|A basso K⁺o l'influenza del K⁺ cala e la perdita costante di Na⁺ diventa più importante: la curva si appiattisce.
+6.49|Regola di Overton: O₂ e CO₂ > glicerolo e urea > glucosio > ioni.
+6.50|Rampa lenta ben oltre la reobase senza spike: accomodazione (inattivazione e K⁺ superano l'attivazione Na⁺).
+7.1|A E_Na la forza motrice sul Na⁺ è zero: nessuna corrente entrante precoce, ma resta la corrente uscente K⁺.
+7.2|Il colesterolo, con un gruppo polare piccolo (OH), fa flip-flop in minuti senza enzimi.
+7.3|Nel rigor mortis manca l'ATP che lega e stacca la testa (transizione 1→2, A).
+7.4|L'urina alcalina ionizza l'acido debole nel tubulo: A⁻ intrappolato, non riassorbito.
+7.5|λB = 2 mm = 4 × λA (0,5 mm): B può essere più largo o più mielinizzato.
+7.6|GHK: Vm = 61,5 log(14,3/190) ≈ −69 mV.
+7.7|Le tre "manopole": ampiezza, durata dell'impulso e frequenza.
+7.8|TTX tappa i Na⁺: AP aboliti, riposo pressoché invariato.
+7.9|400 × 0,1 = 40 teste attaccate.
+7.10|46 − 43 = 3 °C: 2³ = 8 volte.
+7.11|Dopo la CEMF: I = (10 − 6)/R contro 10/R iniziale → da 100% a 40%.
+7.12|A: 16 µm² / (4 × 4 s) = 1 µm²/s (lipide). B ha pendenza minima: D ≈ 0,01 µm²/s (proteina).
+7.13|Nervo (0,5 ms) < scheletrico (2–5 ms) < ventricolo (200–300 ms).
+7.14|La refrattarietà non aumenta l'ampiezza dell'AP: non è tra i suoi benefici.
+7.15|La corrente Na⁺ è il transiente entrante rapido (~0,5 ms) che decade con il voltaggio ancora bloccato.
+7.16|Dal più veloce al più lento: elettronica, atomica, orientazionale (dipolo), interfacciale (membrana).
+7.17|40 mA·min × 0,06 = 2,4 C; × 5% = 0,12 C.
+7.18|T = P × r: raggio doppio, tensione doppia.
+7.19|La mielina rende v ∝ d: >4× la velocità in una fibra 33 volte più sottile.
+7.20|Il postpotenziale depolarizzante nasce dal K⁺ accumulato nello spazio periassonale, che sposta E_K verso valori positivi.
+7.21|L'AP finisce prima del picco di tensione: un secondo stimolo può arrivare quando il muscolo è ancora attivo e i twitch sommano.
+7.22|Nodo SA: riposo ~−60 mV e AP lungo sostenuto principalmente da Ca²⁺.
+7.23|P = DmK/d: K 100× maggiore → permeabilità 100×.
+7.24|Il CAP graduato è la somma analogica di molti spike tutto-o-nulla reclutati con soglie diverse.
+7.25|Una grande carica di gating rende l'attivazione più ripida e simile a un interruttore.
+7.26|I gas attraversano liberamente mentre gli ioni passano solo tramite canali specifici: confine selettivo.
+7.27|La fusione aumenta il volume (ΔV > 0): la pressione favorisce il gel più denso, quindi Tm sale.
+7.28|Plasma (0,15 M) ≈ 0,8 nm; sale diluito (0,001 M) ≈ 9,6 nm: il sale comprime lo schermo elettrico.
+7.29|Ampiezza maggiore = più unità reclutate; maggiore densità = frequenza di scarica più alta.
+7.30|Fusione gel → fluido: endotermica (ΔH > 0), spinta dal guadagno di entropia del disordine delle catene.
+7.31|Al picco Vm è vicino a E_Na: la conduttanza dominante è quella del sodio.
+7.32|Una sospensione eritrocitaria stabile richiede ζ più negativo di circa −15 mV.
+7.33|I tessuti operano a pressione costante: il calore scambiato è ΔH, ciò che misura la calorimetria.
+7.34|SAR ∝ E²: campo doppio → SAR quadruplo.
+7.35|Le fibre piccole hanno nodi più vicini e λ minore: una zona anestetizzata ridotta copre abbastanza nodi da bloccare.
+7.36|Un picco stretto e alto in gamma indica una banda monoclonale (mieloma multiplo).
+7.37|Nello scheletrico DHPR (Cav1.1) sente il voltaggio ed è collegato meccanicamente a RyR1.
+7.38|Uno ione nel nucleo a bassa costante dielettrica affronta una barriera elettrostatica enorme.
+7.39|KATP bloccato aperto: β-cellula iperpolarizzata, niente rilascio di insulina (diabete neonatale).
+7.40|Un capillare ha raggio minuscolo: T = P × r è molto piccola, quindi regge la pressione.
+7.41|L'assemblaggio spontaneo è guidato dall'aumento di entropia dell'acqua liberata.
+7.42|Numero di trasporto 5%: il farmaco porta il 5% della corrente, il resto è Na⁺ e Cl⁻.
+7.43|Gli anestetici locali raggiungono il sito solo con canali aperti/inattivati: più scarica, più blocco.
+7.44|Frazione mobile = (120 − 40)/(200 − 40) = 0,5.
+7.45|La calorimetria indiretta (O₂ consumato, CO₂ prodotta) è lo standard clinico moderno.
+7.46|Le perdite costanti si sottraggono per vedere il comportamento tempo-dipendente puro dei canali.
+7.47|Solo B (150 mOsm/L) supera il volume emolitico critico (1,5–1,6) e va in lisi; C si restringe.
+7.48|Dopo un ciclo completo il cuore torna allo stato iniziale: ΔU, funzione di stato, è zero.
+7.49|La contrazione eccentrica (in allungamento) genera le forze maggiori e più microlesioni.
+7.50|All'anodo l'acqua dà H⁺ e O₂: ambiente acido e ustioni coagulative.
+8.1|L'AP si autorigenera con ampiezza fissa; la risposta passiva è graduata e decade con la distanza.
+8.2|Lo space clamp mantiene un voltaggio uniforme lungo tutto l'assone.
+8.3|Il colesterolo frena le code a caldo e rompe l'impacchettamento a freddo: tampona la fluidità.
+8.4|La distanza a cui il potenziale diffuso scende a 1/e (37%) definisce la lunghezza di Debye.
+8.5|Magnete statico: proiettili; gradienti commutati: stimolazione nervosa periferica; impulsi RF: riscaldamento (SAR).
+8.6|Vm = (10×−95 + 1×67)/11 ≈ −80 mV.
+8.7|Soleo (lento): fusione a ~20–30 Hz; extraoculare (veloce): >350 Hz.
+8.8|L'ATP stacca e "arma" la testa; l'attacco all'actina è spontaneo quando i siti sono scoperti.
+8.9|v = 240 mm / (7 − 3,2) ms ≈ 63 m/s.
+8.10|Rapporto totale: stomaco 1 + 10^(2−3,5) ≈ 1,03; plasma 1 + 10^(7,4−3,5) ≈ 7945 → ~7700 volte.
+8.11|L'estrapolazione della regione solida a pressione zero dà l'area limite di una singola catena.
+8.12|Nei piccoli muscoli (dita) domina il rate coding; nei grandi (coscia) il reclutamento.
+8.13|Senza Na⁺ extracellulare l'upstroke scompare: l'AP è abolito.
+8.14|L'iperpolarizzazione accelera il recupero dall'inattivazione dei Na⁺.
+8.15|Area minima = 15 mA / 0,5 mA/cm² = 30 cm².
+8.16|La tapsigargina inibisce SERCA, impedendo il rilasciamento.
+8.17|I fosfolipidi a due code sono cilindrici: formano bilayer; i detergenti a una coda (cono) formano micelle.
+8.18|Con PNa = PK: Vm = 61,5 log((4+145)/(140+12)) ≈ −0,5 mV ≈ 0.
+8.19|Lo stimolo più forte è codificato da una frequenza di scarica maggiore, con ampiezza invariata.
+8.20|Il capping è un processo attivo guidato dal citoscheletro che richiede ATP.
+8.21|La membrana è un condensatore (~1 µF/cm²): blocca la DC e lascia passare la corrente alternata rapida.
+8.22|I processi reali hanno forze motrici finite e dissipano energia: serve il secondo principio.
+8.23|La cronassia si misura con una corrente doppia della reobase: 2 × 4 = 8 mA.
+8.24|μ ∝ ζ/η: se la viscosità raddoppia, la mobilità si dimezza.
+8.25|Treppe: riscaldamento e Ca²⁺ residuo con enzimi più efficienti, anche con rilasciamento completo.
+8.26|DPPE ha testa più piccola e forma legami a idrogeno che bloccano i lipidi: Tm 63 °C.
+8.27|La corrente di feedback è l'immagine speculare della corrente ionica netta: misurarla misura il flusso ionico.
+8.28|Il paziente X ha RQ = 0,21/0,30 = 0,70: ossida soprattutto grassi.
+8.29|J = 0 quando forze chimica ed elettrica si bilanciano: l'equazione diventa Nernst.
+8.30|Senza stabilizzazione da Cl⁻ il muscolo è ipereccitabile e si irrigidisce (miotonia).
+8.31|I canali sono passivi e non consumano ATP durante il trasporto.
+8.32|60 / 1,5 = 40 m/s.
+8.33|7200 / 36 = 200 lipidi per unità cooperativa.
+8.34|Lo scheletrico ha SR interno profondo e interruttore troponina; il liscio usa MLCK lenta e Ca²⁺ esterno.
+8.35|Il fotone ha ~2700 volte meno energia del rumore termico: non rompe legami, riscalda soltanto.
+8.36|Resta la corrente Na⁺ ma manca quella K⁺: è stato aggiunto TEA.
+8.37|Nel refrattario relativo serve uno stimolo più forte; lo spike è più piccolo e più lento.
+8.38|Battimento = 4000 − 3950 = 50 Hz.
+8.39|Da ~1,5% a 50% con soli 3× di Ca²⁺: forte cooperatività.
+8.40|Al catodo si produce OH⁻: ambiente alcalino e necrosi colliquativa se non tamponato.
+8.41|Il glicocalice è sulla faccia esterna, non sul foglietto interno: quel vincolo non è citato.
+8.42|La stimolazione recluta prima le fibre più grandi e fatigabili (ordine inverso); servono duty cycle come 10 s ON / 50 s OFF.
+8.43|Il fibrinogeno si adsorbe ai globuli rossi, azzera ζ e forma rouleaux: la VES aumenta.
+8.44|Annexin V lega la PS esposta: indica apoptosi.
+8.45|g = i/(V − E) = −2 pA / −60 mV ≈ 33 pS.
+8.46|La mielina riduce la capacità di membrana di ~100 volte: serve pochissima carica per portare a soglia il nodo successivo.
+8.47|Na⁺: motivo idrofobico IFM; K⁺: palla e catena N-terminale legata.
+8.48|Raggio 0,9: R ∝ 1/0,9⁴ ≈ 1,52 → +52%.
+8.49|La diffusione laterale è passiva; solo flippasi, flopasi e capping richiedono energia.
+8.50|0,30 L/min × 4,85 kcal/L × 1440 min ≈ 2095 kcal/die.
+</script>
+
+<script>
+const KEY='qbm_v2';
+const raw=document.getElementById('data').textContent.split('\n');
+const papers={};let cur=null;
+for(const l of raw){const t=l.trim();if(!t)continue;
+ if(t[0]==='#'){cur=t.slice(1);papers[cur]=[];continue}
+ const p=t.split('|');const n=p.shift().trim(),a=p.pop().trim(),q=p.shift(),o=p;
+ let fig='',qq=q;const m=q.match(/^\[(.*?)\]\s*(.*)$/);if(m){fig=m[1];qq=m[2]}
+ papers[cur].push({n:+n,q:qq,fig,o,a:'ABC'.indexOf(a),e:''});}
+document.getElementById('expl').textContent.split('\n').forEach(l=>{const i=l.indexOf('|');if(i<0)return;
+ const [pp,nn]=l.slice(0,i).split('.');const it=(papers[pp]||[]).find(x=>x.n==+nn);if(it)it.e=l.slice(i+1)});
+const keys=Object.keys(papers);
+let state={};try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+keys.forEach(k=>state[k]=state[k]||{});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+let sel=keys[0],filter='all';
+const $=id=>document.getElementById(id);
+const cnt=k=>{let ok=0,ko=0;papers[k].forEach(it=>{const c=state[k][it.n];if(c!==undefined){c===it.a?ok++:ko++}});return{ok,ko,tot:papers[k].length}};
+function top(){
+ $('tabs').innerHTML='';
+ keys.forEach(k=>{const c=cnt(k);const b=document.createElement('button');
+  b.className='tab'+(k===sel?' on':'')+(c.ok+c.ko===c.tot?' done':'');
+  b.innerHTML='<b>Paper '+k+'</b><small>'+(c.ok+c.ko)+'/'+c.tot+'</small>';
+  b.onclick=()=>{sel=k;render()};$('tabs').appendChild(b)});
+ const c=cnt(sel),left=c.tot-c.ok-c.ko;
+ $('sOk').textContent='✔ '+c.ok;$('sKo').textContent='✘ '+c.ko;$('sTo').textContent='◌ '+left+' da fare';
+ $('pg').style.width=c.ok/c.tot*100+'%';$('pr').style.width=c.ko/c.tot*100+'%';
+ document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.f===filter));}
+function card(it){
+ const d=document.createElement('div');d.className='q';d.id='q'+it.n;
+ const h=document.createElement('div');h.className='qh';
+ h.innerHTML='<div class="n"></div><h3></h3>';h.firstChild.textContent=it.n;h.lastChild.textContent=it.q;d.appendChild(h);
+ if(it.fig){const f=document.createElement('div');f.className='fig';f.textContent='📊 Figura: '+it.fig;d.appendChild(f)}
+ const ans=state[sel][it.n];
+ it.o.forEach((t,j)=>{const b=document.createElement('button');b.className='o';
+  b.innerHTML='<span class="l">'+'ABC'[j]+'</span><span class="t"></span>';b.lastChild.textContent=t;
+  if(ans!==undefined){b.disabled=true;if(j===it.a)b.classList.add('ok');else if(j===ans)b.classList.add('ko')}
+  else b.onclick=()=>pick(it,j);d.appendChild(b)});
+ if(ans!==undefined){const r=document.createElement('div');const ok=ans===it.a;r.className='res '+(ok?'ok':'ko');
+  r.textContent=ok?'✔ Corretta!':'✘ Errata — la risposta giusta è '+'ABC'[it.a];d.appendChild(r);
+  if(it.e){const e=document.createElement('div');e.className='ex';e.innerHTML='<b>💡 Spiegazione · </b>';e.appendChild(document.createTextNode(it.e));d.appendChild(e)}}
+ return d;}
+function summary(){
+ const c=cnt(sel);if(c.ok+c.ko<c.tot)return null;
+ const pc=Math.round(c.ok/c.tot*100);
+ const d=document.createElement('div');d.className='sum';
+ d.innerHTML='<div class="big"></div><p></p>';d.firstChild.textContent=pc+'%';
+ d.lastChild.textContent='Paper '+sel+' completato: '+c.ok+' corrette su '+c.tot+' — '+(pc>=90?'🏆 Eccellente!':pc>=75?'🔥 Ottimo lavoro!':pc>=60?'👍 Buono, ripassa gli errori':'📚 Da rivedere: filtra "Sbagliate"');
+ return d;}
+function render(){
+ top();const L=$('list');L.innerHTML='';
+ const s=summary();if(s)L.appendChild(s);
+ let n=0;papers[sel].forEach(it=>{const a=state[sel][it.n];
+  if(filter==='todo'&&a!==undefined)return;if(filter==='wrong'&&(a===undefined||a===it.a))return;
+  L.appendChild(card(it));n++});
+ if(!n){const e=document.createElement('div');e.className='empty';e.textContent=filter==='wrong'?'Nessuna risposta sbagliata 🎉':'Niente da mostrare qui';L.appendChild(e)}}
+function pick(it,j){
+ state[sel][it.n]=j;save();const old=$('q'+it.n);old.replaceWith(card(it));top();
+ const c=cnt(sel);if(c.ok+c.ko===c.tot){setTimeout(()=>{render();window.scrollTo({top:0,behavior:'smooth'})},1200)}}
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+$('next').onclick=()=>{const it=papers[sel].find(x=>state[sel][x.n]===undefined);
+ if(!it)return;if(filter!=='all'){filter='all';render()}
+ $('q'+it.n).scrollIntoView({behavior:'smooth',block:'center'})};
+$('rs').onclick=()=>{if(confirm('Azzerare le risposte del Paper '+sel+'?')){state[sel]={};save();render()}};
+$('th').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('qbm_theme',h.dataset.theme)}catch(e){}};
+try{const t=localStorage.getItem('qbm_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+render();
+</script></body></html>
+</template>
+
 <script id="main">
 (function(){
 var B=document.body.dataset,app=document.getElementById('app'),SIMS=[],ME=null,READY=false,DK,sb;
