@@ -4049,7 +4049,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 let sel=keys[0],filter='all';
 const $=id=>document.getElementById(id);
 const cnt=k=>{let ok=0,ko=0;papers[k].forEach(it=>{const c=state[k][it.n];if(c!==undefined){c===it.a?ok++:ko++}});return{ok,ko,tot:papers[k].length}};
-function top(){
+function hdr(){
  $('tabs').innerHTML='';
  keys.forEach(k=>{const c=cnt(k);const b=document.createElement('button');
   b.className='tab'+(k===sel?' on':'')+(c.ok+c.ko===c.tot?' done':'');
@@ -4081,14 +4081,14 @@ function summary(){
  d.lastChild.textContent='Paper '+sel+' completato: '+c.ok+' corrette su '+c.tot+' — '+(pc>=90?'🏆 Eccellente!':pc>=75?'🔥 Ottimo lavoro!':pc>=60?'👍 Buono, ripassa gli errori':'📚 Da rivedere: filtra "Sbagliate"');
  return d;}
 function render(){
- top();const L=$('list');L.innerHTML='';
+ hdr();const L=$('list');L.innerHTML='';
  const s=summary();if(s)L.appendChild(s);
  let n=0;papers[sel].forEach(it=>{const a=state[sel][it.n];
   if(filter==='todo'&&a!==undefined)return;if(filter==='wrong'&&(a===undefined||a===it.a))return;
   L.appendChild(card(it));n++});
  if(!n){const e=document.createElement('div');e.className='empty';e.textContent=filter==='wrong'?'Nessuna risposta sbagliata 🎉':'Niente da mostrare qui';L.appendChild(e)}}
 function pick(it,j){
- state[sel][it.n]=j;save();const old=$('q'+it.n);old.replaceWith(card(it));top();
+ state[sel][it.n]=j;save();const old=$('q'+it.n);old.replaceWith(card(it));hdr();
  const c=cnt(sel);if(c.ok+c.ko===c.tot){setTimeout(()=>{render();window.scrollTo({top:0,behavior:'smooth'})},1200)}}
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
 $('next').onclick=()=>{const it=papers[sel].find(x=>state[sel][x.n]===undefined);
